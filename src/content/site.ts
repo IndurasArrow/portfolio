@@ -22,7 +22,7 @@ export const site = {
   role: "Lead AI Deployment Engineer",
   employer: "Super AI Polaris",
   employerLocation: "New Delhi",
-  location: "Kanpur, Uttar Pradesh, India",
+  location: "New Delhi, India",
   timezone: "IST, UTC+5:30",
   /** The same zone by its IANA name and short name, for the live clock. */
   timezoneId: "Asia/Kolkata",
@@ -30,11 +30,12 @@ export const site = {
   email: "maewal.divyansh@gmail.com",
   linkedin: "https://www.linkedin.com/in/divyansh-maewal-aa711b1a6",
   linkedinLabel: "linkedin.com/in/divyansh-maewal",
+  github: "https://github.com/IndurasArrow",
   /** The PDF in /public. Replace the file to update the CV; keep the name. */
   cv: "/Divyansh_Maewal_CV.pdf",
-  title: "Divyansh Maewal · Lead AI Deployment Engineer",
+  title: "Divyansh Maewal · AI engineer for freelance and consulting projects",
   description:
-    "Tech lead and forward-deployed AI engineer who takes products from handover to production: LLM and agentic AI features, speech AI, and the apps, backends, integrations and cloud around them.",
+    "Forward-deployed AI engineer, open to freelance and consulting projects: LLM and agentic AI features, speech and vision AI, cloud cut-overs, and the apps and backends around them, taken from handover to production.",
   focus: [
     "Forward-deployed engineering",
     "Agentic AI",
@@ -46,6 +47,7 @@ export const site = {
 } as const;
 
 export const nav = [
+  { id: "services", label: "Services", mobile: false },
   { id: "work", label: "Work", mobile: true },
   { id: "domains", label: "Domains", mobile: false },
   { id: "method", label: "Method", mobile: false },

@@ -195,6 +195,8 @@ export type Domain = {
   id: DomainId;
   title: string;
   text: string;
+  /** Something I am learning, with no project to show yet. */
+  exploring?: boolean;
   /** Tools most tied to this domain. */
   stack: string[];
 };
@@ -241,6 +243,7 @@ export const domains: Domain[] = [
     id: "embedded",
     title: "Embedded Linux",
     text: "Display bring-up in progress on a Radxa ROCK 3C (RK3566).",
+    exploring: true,
     stack: ["Radxa ROCK 3C", "RK3566", "Linux", "C/C++"],
   },
   {

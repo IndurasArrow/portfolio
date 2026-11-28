@@ -443,7 +443,7 @@ function strands(): Part[] {
   return parts;
 }
 
-/** Contact. A globe, with Kanpur marked on it. */
+/** Contact. A globe, with New Delhi marked on it. */
 function globe(): Part[] {
   const radius = 0.86;
   const rad = Math.PI / 180;
@@ -462,8 +462,8 @@ function globe(): Part[] {
   for (let lon = 0; lon < 360; lon += 30) {
     parts.push([0.42, (r) => jitter(at(r() * 160 - 80, lon), r, 0.008)]);
   }
-  const kanpur = at(26.45, 80.33);
-  parts.push([0.5, shell(kanpur, 0.035)], [0.35, shell(kanpur, 0.1)]);
+  const home = at(28.61, 77.21);
+  parts.push([0.5, shell(home, 0.035)], [0.35, shell(home, 0.1)]);
   return parts;
 }
 

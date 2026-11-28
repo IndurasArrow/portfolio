@@ -1,6 +1,7 @@
 "use client";
 
 import { DownloadIcon, MoonIcon, SunIcon } from "@radix-ui/react-icons";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   useEffect,
@@ -29,6 +30,8 @@ const useIsoLayoutEffect =
 
 export default function Navbar() {
   const { setTheme } = useTheme();
+  // Section links are in-page on the home page and lead back to it elsewhere.
+  const home = usePathname() === "/" ? "" : "/";
   const [active, setActive] = useState<string | null>(null);
   const [pill, setPill] = useState<{ left: number; width: number } | null>(
     null,
@@ -87,8 +90,8 @@ export default function Navbar() {
         {/* The words on screen are part of the link's name, so it can be
             asked for by voice as it reads. */}
         <a
-          href="#top"
-          className="tap inline-flex cursor-pointer items-center py-2 pl-1.5 text-sm sm:pl-0"
+          href={home || "#top"}
+          className="tap inline-flex cursor-pointer items-center py-2 pl-1.5 pr-1.5 text-sm sm:pl-0"
         >
           <span className="hidden md:block">
             {site.name}
@@ -113,7 +116,7 @@ export default function Navbar() {
               {nav.map((item) => (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={`${home}#${item.id}`}
                   data-nav={item.id}
                   aria-current={active === item.id ? "true" : undefined}
                   className={cn(
@@ -121,7 +124,9 @@ export default function Navbar() {
                     active === item.id
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground",
-                    !item.mobile && "hidden md:inline-flex",
+                    // The full list needs a wide bar; narrower ones keep the
+                  // three that matter most, beside "Start a project".
+                  !item.mobile && "hidden lg:inline-flex",
                   )}
                 >
                   {item.label}
@@ -130,11 +135,14 @@ export default function Navbar() {
             </div>
           </nav>
 
+          <Button asChild size="sm" className="tap hidden h-9 md:inline-flex">
+            <a href={`${home}#contact`}>Start a project</a>
+          </Button>
           <Button
             asChild
             variant="outline"
             size="sm"
-            className="hidden h-9 gap-1.5 bg-transparent md:inline-flex"
+            className="tap hidden h-9 gap-1.5 bg-transparent xl:inline-flex"
           >
             <a href={site.cv} download aria-label="Download CV">
               <DownloadIcon />

@@ -78,6 +78,11 @@ export function DomainExplorer() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               {item.title}
+              {item.exploring && (
+                <span className="self-center rounded-md border px-1.5 py-0.5 text-xs tracking-normal text-muted-foreground">
+                  Exploring
+                </span>
+              )}
             </button>
           );
         })}
@@ -123,7 +128,11 @@ export function DomainExplorer() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-2">In progress. Nothing shipped yet.</p>
+              <p className="mt-2">
+              {domain.exploring
+                ? "Something I am learning. No project to show yet."
+                : "In progress. Nothing shipped yet."}
+            </p>
             )}
 
             <p className="mt-7 text-sm text-muted-foreground">Tools</p>

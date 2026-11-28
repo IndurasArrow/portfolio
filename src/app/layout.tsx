@@ -78,8 +78,8 @@ const personJsonLd = {
   worksFor: { "@type": "Organization", name: site.employer },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Kanpur",
-    addressRegion: "Uttar Pradesh",
+    addressLocality: "New Delhi",
+    addressRegion: "Delhi",
     addressCountry: "IN",
   },
   alumniOf: [
@@ -87,7 +87,7 @@ const personJsonLd = {
     { "@type": "CollegeOrUniversity", name: "IIT Guwahati" },
   ],
   knowsAbout: site.focus,
-  sameAs: [site.linkedin],
+  sameAs: [site.linkedin, site.github],
 };
 
 export default function RootLayout({

@@ -1,13 +1,15 @@
 import {
-  ArrowDownIcon,
+  ArrowRightIcon,
   ArrowTopRightIcon,
   DownloadIcon,
+  GitHubLogoIcon,
 } from "@radix-ui/react-icons";
 import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { CountUp } from "@/components/count-up";
 import { CoverageMatrix } from "@/components/coverage-matrix";
 import { DomainExplorer } from "@/components/domain-explorer";
+import { Enquire } from "@/components/enquire";
 import { Education, Experience } from "@/components/experience";
 import { StatGraphicView } from "@/components/figures";
 import { HeroTitle } from "@/components/hero-title";
@@ -18,6 +20,7 @@ import {
   LatelyWord,
 } from "@/components/lately";
 import { LocalTime } from "@/components/local-time";
+import { Offers } from "@/components/offers";
 import { Pipeline } from "@/components/pipeline";
 import { Timeline } from "@/components/timeline";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { WorkGrid } from "@/components/work-grid";
 import { domains, method, skills, timeline } from "@/content/profile";
+import { engage, enquiryHref } from "@/content/engage";
 import { about, hero, ledger, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -143,8 +147,10 @@ export default function Home() {
         >
           {/* Where the swarm gathers on arrival. It draws whatever "Lately"
               is naming below, and changes with it. The stage takes whatever
-              room the text leaves, so the swarm is never behind the words. */}
-          <div className="relative min-h-28 flex-1 sm:min-h-40">
+              room the text leaves, so the swarm is never behind the words.
+              On a very short screen (a phone on its side) it steps aside, so
+              the headline is what the first screen shows. */}
+          <div className="relative min-h-40 flex-1 [@media(max-height:520px)]:hidden">
             <LatelyStage
               items={hero.rotating}
               className="pointer-events-none absolute inset-y-0 left-1/2 aspect-square max-w-full -translate-x-1/2 lg:left-auto lg:right-0 lg:translate-x-0"
@@ -155,33 +161,44 @@ export default function Home() {
             style={delay(500)}
           >
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-2 text-foreground">
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-signal"
                 />
-                {hero.eyebrow}
+                {engage.status}
               </span>
+              <span aria-hidden="true" className="hidden opacity-40 lg:inline">
+                /
+              </span>
+              <span>{hero.eyebrow}</span>
               <span aria-hidden="true" className="hidden opacity-40 sm:inline">
                 /
               </span>
               <LocalTime
                 zone={site.timezoneId}
                 label={site.timezoneShort}
-                place="Kanpur"
+                place={site.employerLocation}
               />
             </p>
             <div className="flex flex-wrap gap-2">
               <Button asChild className="tap gap-2">
-                <a href="#work">
-                  See the work
-                  <ArrowDownIcon />
+                <a href="#contact">
+                  Start a project
+                  <ArrowRightIcon />
                 </a>
               </Button>
-              <Button asChild variant="outline" className="tap gap-2 bg-transparent">
+              <Button asChild variant="outline" className="tap bg-transparent">
+                <a href="#work">See the work</a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="tap hidden gap-2 bg-transparent sm:inline-flex"
+              >
                 <a href={site.cv} download>
                   <DownloadIcon />
-                  Download CV
+                  CV
                 </a>
               </Button>
             </div>
@@ -268,16 +285,49 @@ export default function Home() {
         </dl>
       </section>
 
+      {/* -------------------------------------------------------- Services */}
+      <Block id="services" index="01" title="Work with me" intro={engage.intro}>
+        <Offers />
+        <h3 className="reveal mt-16 text-3xl font-light tracking-tight">
+          {engage.handling.title}
+        </h3>
+        <dl className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">
+          {engage.handling.points.map((point) => (
+            <div key={point.title} className="reveal border-t pt-5">
+              <dt className="text-lg">{point.title}</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                {point.text}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="reveal mt-10 max-w-2xl text-muted-foreground">
+          {engage.start}
+        </p>
+        <div className="reveal mt-6 flex flex-wrap gap-3">
+          <Button asChild className="tap gap-2">
+            <a href="#contact">
+              Start a project
+              <ArrowRightIcon />
+            </a>
+          </Button>
+          <Button asChild variant="outline" className="tap bg-transparent">
+            <a href="#method">How I work</a>
+          </Button>
+        </div>
+      </Block>
+
       {/* ------------------------------------------------------------ Work */}
       <Block
         id="work"
-        index="01"
+        index="02"
         title="Work"
         shape="stack"
         shapeLabel="Work"
-        intro="Client work, internal platforms, personal projects and the design studies I started with. Filter by domain; open any card for the full story."
+        intro="Client work, internal platforms, personal projects and the design studies I started with. Clients are not named, and details that would identify them are left out. Filter by domain; open any card for the full story."
       >
         <WorkGrid />
+        <Enquire className="reveal mt-12" />
       </Block>
 
       {/* ---------------------------------------------------------- Domains */}
@@ -290,7 +340,7 @@ export default function Home() {
 
       <Block
         id="domains"
-        index="02"
+        index="03"
         title="Domains"
         intro="I work across several kinds of AI and the engineering around them. Pick one to see what I have built in it."
       >
@@ -340,7 +390,7 @@ export default function Home() {
       {/* ---------------------------------------------------------- Method */}
       <Block
         id="method"
-        index="03"
+        index="04"
         title="Method"
         intro={method.intro}
         shape="pipeline"
@@ -367,7 +417,7 @@ export default function Home() {
       {/* ----------------------------------------------------------- About */}
       <Block
         id="about"
-        index="04"
+        index="05"
         title="About"
         shape="strands"
         shapeLabel={`${timeline.year} workstreams`}
@@ -420,15 +470,24 @@ export default function Home() {
 
       <Block
         id="contact"
-        index="05"
+        index="06"
         title="Contact"
         shape="globe"
-        shapeLabel="Kanpur, 26.45°N 80.33°E"
+        shapeLabel="New Delhi, 28.61°N 77.21°E"
       >
-        <p className="reveal text-muted-foreground">Email</p>
+        <p className="reveal flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-signal"
+          />
+          {engage.status}
+        </p>
+        <p className="reveal mt-3 max-w-2xl text-muted-foreground">
+          {engage.ask} Email is the best way to reach me.
+        </p>
         <a
-          href={`mailto:${site.email}`}
-          className="reveal group mt-2 inline-block max-w-full py-1 text-[clamp(1.1rem,5.6vw,5rem)] font-light leading-tight tracking-tight"
+          href={enquiryHref(site.email)}
+          className="tap reveal group mt-6 inline-flex max-w-full items-center py-1 text-[clamp(1.1rem,5.6vw,5rem)] font-light leading-tight tracking-tight"
         >
           <span className="bg-gradient-to-r from-foreground to-foreground bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 ease-out group-hover:bg-[length:100%_1px]">
             {site.email}
@@ -436,11 +495,23 @@ export default function Home() {
         </a>
 
         <div className="reveal mt-8 flex flex-wrap gap-3">
+          <Button asChild className="tap gap-2">
+            <a href={enquiryHref(site.email)}>
+              Write to me about a project
+              <ArrowRightIcon />
+            </a>
+          </Button>
           <CopyEmail email={site.email} />
           <Button asChild variant="outline" className="tap gap-2 bg-transparent">
             <a href={site.linkedin} target="_blank" rel="noreferrer me">
               LinkedIn
               <ArrowTopRightIcon />
+            </a>
+          </Button>
+          <Button asChild variant="outline" className="tap gap-2 bg-transparent">
+            <a href={site.github} target="_blank" rel="noreferrer me">
+              <GitHubLogoIcon />
+              GitHub
             </a>
           </Button>
           <Button asChild variant="outline" className="tap gap-2 bg-transparent">
@@ -453,7 +524,7 @@ export default function Home() {
 
         <dl className="reveal mt-16 grid gap-x-10 gap-y-6 border-t pt-6 sm:grid-cols-3">
           <div>
-            <dt className="text-sm text-muted-foreground">Role</dt>
+            <dt className="text-sm text-muted-foreground">Currently</dt>
             <dd className="mt-1">
               {site.role}, {site.employer}
             </dd>
@@ -469,13 +540,59 @@ export default function Home() {
         </dl>
       </Block>
 
-      <footer className="flex w-11/12 max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-6 text-sm text-muted-foreground">
+      <footer className="flex w-11/12 max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-4 text-sm text-muted-foreground">
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
-        <a href="#top" className="py-2 transition-colors hover:text-foreground">
-          Back to top
-        </a>
+        <nav aria-label="Contact and links">
+          <ul className="flex flex-wrap items-center gap-x-6">
+            <li>
+              <a
+                href={enquiryHref(site.email)}
+                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
+              >
+                Email
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noreferrer me"
+                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
+              >
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noreferrer me"
+                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
+              >
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.cv}
+                download
+                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
+              >
+                CV
+              </a>
+            </li>
+            <li>
+              <a
+                href="#top"
+                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
+              >
+                Back to top
+              </a>
+            </li>
+          </ul>
+        </nav>
       </footer>
     </main>
   );

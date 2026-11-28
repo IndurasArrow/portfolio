@@ -2,6 +2,9 @@ import type { StaticImageData } from "next/image";
 import healthCare from "@/assets/design/health-care.jpg";
 import pillo from "@/assets/design/pillo.jpg";
 import plantCare from "@/assets/design/plant-care.jpg";
+import healthCareStudy from "@/assets/studies/health-care.webp";
+import pilloStudy from "@/assets/studies/pillo.webp";
+import plantCareStudy from "@/assets/studies/plant-care.webp";
 import type { Metric } from "./site";
 
 /** Domain ids. Labels and descriptions live in `profile.ts`. */
@@ -83,8 +86,11 @@ export type Study = {
   brief: string;
   focus: string[];
   screens?: string[];
-  /** The document on its own page, for reading at full size. */
-  link: string;
+  /**
+   * The study itself, as one image. (They were single-page PDFs on Google
+   * Drive; they are served from here now, so nothing depends on Drive.)
+   */
+  document: StaticImageData;
 };
 
 export type Project = {
@@ -98,10 +104,11 @@ export type Project = {
   /** Short figure shown on the card's visual. */
   highlight?: string;
   visual?: VisualKey;
-  /** Design studies use a cover image and open an embedded document. */
+  /** Design studies have a cover image and the study document. */
   image?: StaticImageData;
-  embed?: string;
   study?: Study;
+  /** My part in it, where the record says: shown beside the period. */
+  role?: string;
   lead?: string;
   metrics?: Metric[];
   points?: Point[];
@@ -111,8 +118,6 @@ export type Project = {
   link?: { href: string; label: string };
 };
 
-const drive = (id: string) => `https://drive.google.com/file/d/${id}/preview`;
-const driveView = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 
 /**
  * Order matters: the first card is the wide one, the next six are half-width,
@@ -127,7 +132,8 @@ export const projects: Project[] = [
     period: "Sep 2026 to present",
     highlight: "438 pull requests in ten weeks",
     visual: "dispatch",
-    lead: "I took over a pre-launch multi-vendor platform (customer, restaurant and rider apps, the API and the admin panel) and have carried all of its engineering since October.",
+    role: "Sole engineer since the takeover",
+    lead: "I took over a pre-launch multi-vendor platform (customer, restaurant and rider apps, the API and the admin panel) in September and have carried all of its engineering since. It is now being readied for launch.",
     metrics: [
       { value: "438", label: "Pull requests merged in ten weeks" },
       { value: "1,090", label: "Commits, AI-assisted and test-first" },
@@ -321,6 +327,7 @@ export const projects: Project[] = [
     period: "2026",
     highlight: "20 detection plug-ins",
     visual: "vision",
+    role: "Co-developer",
     lead: "Co-developed and completed NeuraEagle-i, a camera analytics platform that runs detection plug-ins over live RTSP feeds.",
     metrics: [
       { value: "20", label: "Detection plug-ins on YOLO models" },
@@ -355,6 +362,7 @@ export const projects: Project[] = [
     period: "2026",
     highlight: "Tech lead",
     visual: "rag",
+    role: "Tech lead of the team",
     lead: "Tech lead for the team building an AI tutoring platform.",
     points: [
       {
@@ -450,6 +458,7 @@ export const projects: Project[] = [
     domains: ["llm"],
     period: "Jan to Jun 2026",
     visual: "vectors",
+    role: "Personal project",
     lead: "A personal project: a catalogue assistant that searches with meaning and keywords together, and cites what it answers from.",
     points: [
       {
@@ -487,6 +496,7 @@ export const projects: Project[] = [
     domains: ["agentic"],
     period: "Jan 2026",
     visual: "chess",
+    role: "Personal project",
     lead: "A personal project, adapted from an open-source example: two LLM agents play chess against each other through tool calls.",
     points: [
       { tag: "Rules", text: "Legal-move validation on every turn." },
@@ -553,13 +563,22 @@ export const projects: Project[] = [
     domains: ["design"],
     period: "Design study",
     image: plantCare,
-    embed: drive("1-BUgz7JD6IXPZVvAfpzeGbkj4bR3e6-S"),
     study: {
       tagline: "Water your plants when not at home, with one click.",
       brief:
-        "A mobile app concept for looking after house plants from a distance: a watering is started with a single tap, wherever you are.",
-      focus: ["Mobile app", "Remote control", "One-tap action", "Visual identity"],
-      link: driveView("1-BUgz7JD6IXPZVvAfpzeGbkj4bR3e6-S"),
+        "A mobile app for watering plants while away. It connects to an automatic tap and a drip system, runs a watering on a timer, and keeps a history of what was watered and when. The study runs from the problem and the research to the screens.",
+      focus: ["Mobile app", "Connected devices", "User research", "Personas", "Visual identity"],
+      screens: [
+        "Splash, and a passcode lock",
+        "Log in, by email or with Google or Facebook",
+        "Home: water your plants when far from home",
+        "Devices: Wi-Fi, drip device, camera and auto-tap, each with its switch",
+        "Drip system: a timer, with drip, sprinkle and shower",
+        "Task completed, and the watering history",
+        "Problem statement, research and needs",
+        "User personas",
+      ],
+      document: plantCareStudy,
     },
   },
   {
@@ -569,7 +588,6 @@ export const projects: Project[] = [
     domains: ["design"],
     period: "Design study",
     image: healthCare,
-    embed: drive("10Vad8qUQWH35hss8drF-Awajn-hrx-Pd"),
     study: {
       tagline: "A simple health-management interface for a hospital's front office.",
       brief:
@@ -583,7 +601,7 @@ export const projects: Project[] = [
         "Appointments: the full list, paged",
         "Navigation: dashboard, appointments, doctors, departments, patients, payments",
       ],
-      link: driveView("10Vad8qUQWH35hss8drF-Awajn-hrx-Pd"),
+      document: healthCareStudy,
     },
   },
   {
@@ -593,7 +611,6 @@ export const projects: Project[] = [
     domains: ["design"],
     period: "Design study",
     image: pillo,
-    embed: drive("1tUntOUP5qq2kJ1w14QuydhCiFkTFFHI7"),
     study: {
       tagline: "Always take your meds on time.",
       brief:
@@ -607,7 +624,7 @@ export const projects: Project[] = [
         "Edit plan",
         "Profile: pills, notifications, help and log out",
       ],
-      link: driveView("1tUntOUP5qq2kJ1w14QuydhCiFkTFFHI7"),
+      document: pilloStudy,
     },
   },
 ];

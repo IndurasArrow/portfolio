@@ -41,6 +41,13 @@ engineering work.
   download the CV. Until the swarm is running, a small seed holds its place:
   there is no loading screen, because the page is readable well before the
   swarm's code has arrived.
+- **Work with me**: what a client can ask for, in plain words, each beside the
+  case study that shows it done. The offers and the enquiry email's layout
+  are in `src/content/engage.ts`. "Start a project" is in the navbar, the
+  hero, after the work grid and at the end of every case study; it leads to
+  Contact, where the email opens with the questions already laid out. It
+  also says, without jargon, how a client's code is handled: each change in
+  its own working copy, AI agents kept inside it, nothing merged unreviewed.
 - **Numbers**: four headline figures, each drawn by the swarm, with its own
   small graphic (a dot per pull request, the cut-over steps, before/after
   bars, the share of flagged records).
@@ -49,7 +56,12 @@ engineering work.
   built in CSS 3D that turns with the pointer. Opening a card is a view
   transition: its visual grows into the viewer and shrinks back on close. A
   design study opens as a brief (the cover, what it is, what the document
-  shows, in order) beside the document itself. Engineering projects have an
+  shows, in order) beside the document itself, which is an image served from
+  here (`src/assets/studies`) and can be zoomed.
+- **Case-study pages**: every project also has a page of its own at
+  `/work/<id>`, with its own title and description for search and link
+  previews. In the viewer, "Copy link" gives that address; while a project is
+  open the address carries `?project=<id>`, so Back closes the viewer. Engineering projects have an
   animated line-art visual; design studies keep their cover image. A card opens
   the full-screen viewer, with previous/next and keyboard support
   (`←` `→` `Esc`). Case studies carry their own diagrams there. Design studies
