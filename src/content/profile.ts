@@ -243,7 +243,6 @@ export const domains: Domain[] = [
     id: "embedded",
     title: "Embedded Linux",
     text: "Display bring-up in progress on a Radxa ROCK 3C (RK3566).",
-    exploring: true,
     stack: ["Radxa ROCK 3C", "RK3566", "Linux", "C/C++"],
   },
   {

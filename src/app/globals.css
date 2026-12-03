@@ -3,52 +3,65 @@
 @tailwind utilities;
 
 @layer base {
+  /* Colour tokens are OKLCH triplets, "L C H", used as oklch(var(--token)).
+     The neutrals share one hue (56) and differ only in lightness, so the greys
+     read as one family in both themes.
+
+     Text has four tiers, strongest first:
+       --foreground        headings, figures, anything that leads
+       --body              running text, and the default everywhere
+       --muted-foreground  captions, labels, metadata
+       --faint             large decorative type only */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 20 14.3% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 20 14.3% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 14.3% 4.1%;
-    --primary: 24 9.8% 10%;
-    --primary-foreground: 60 9.1% 97.8%;
-    --secondary: 60 4.8% 95.9%;
-    --secondary-foreground: 24 9.8% 10%;
-    --muted: 60 4.8% 95.9%;
-    --muted-foreground: 25 5.3% 40%;
-    --accent: 60 4.8% 95.9%;
-    --accent-foreground: 24 9.8% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 20 5.9% 90%;
-    --input: 20 5.9% 90%;
-    --ring: 20 14.3% 4.1%;
+    --background: 1 0 0;
+    --foreground: 0.147 0.004 56;
+    --body: 0.3 0.007 56;
+    --faint: 0.6 0.008 56;
+    --card: 1 0 0;
+    --card-foreground: 0.3 0.007 56;
+    --popover: 1 0 0;
+    --popover-foreground: 0.3 0.007 56;
+    --primary: 0.216 0.006 56;
+    --primary-foreground: 0.985 0.001 56;
+    --secondary: 0.97 0.001 56;
+    --secondary-foreground: 0.216 0.006 56;
+    --muted: 0.97 0.001 56;
+    --muted-foreground: 0.46 0.01 56;
+    --accent: 0.97 0.001 56;
+    --accent-foreground: 0.216 0.006 56;
+    --destructive: 0.637 0.208 25.33;
+    --destructive-foreground: 0.985 0.001 56;
+    --border: 0.923 0.003 56;
+    --input: 0.923 0.003 56;
+    --ring: 0.147 0.004 56;
     --radius: 0.5rem;
     /* The one colour on the page: particles in motion, and live markers. */
-    --signal: 24 92% 44%;
+    --signal: 0.622 0.174 45.36;
   }
 
   .dark {
-    --background: 20 14.3% 4.1%;
-    --foreground: 60 9.1% 97.8%;
-    --card: 20 14.3% 4.1%;
-    --card-foreground: 60 9.1% 97.8%;
-    --popover: 20 14.3% 4.1%;
-    --popover-foreground: 60 9.1% 97.8%;
-    --primary: 60 9.1% 97.8%;
-    --primary-foreground: 24 9.8% 10%;
-    --secondary: 12 6.5% 15.1%;
-    --secondary-foreground: 60 9.1% 97.8%;
-    --muted: 12 6.5% 15.1%;
-    --muted-foreground: 24 5.4% 63.9%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 60 9.1% 97.8%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 60 9.1% 97.8%;
-    --border: 12 6.5% 15.1%;
-    --input: 12 6.5% 15.1%;
-    --ring: 24 5.7% 82.9%;
-    --signal: 34 100% 58%;
+    --background: 0.147 0.004 56;
+    --foreground: 0.985 0.001 56;
+    --body: 0.89 0.005 56;
+    --faint: 0.68 0.008 56;
+    --card: 0.147 0.004 56;
+    --card-foreground: 0.89 0.005 56;
+    --popover: 0.147 0.004 56;
+    --popover-foreground: 0.89 0.005 56;
+    --primary: 0.985 0.001 56;
+    --primary-foreground: 0.216 0.006 56;
+    --secondary: 0.269 0.006 56;
+    --secondary-foreground: 0.985 0.001 56;
+    --muted: 0.269 0.006 56;
+    --muted-foreground: 0.78 0.008 56;
+    --accent: 0.269 0.006 56;
+    --accent-foreground: 0.985 0.001 56;
+    --destructive: 0.396 0.133 25.72;
+    --destructive-foreground: 0.985 0.001 56;
+    --border: 0.269 0.006 56;
+    --input: 0.269 0.006 56;
+    --ring: 0.868 0.004 56;
+    --signal: 0.789 0.164 66.68;
   }
 }
 
@@ -56,8 +69,28 @@
   * {
     @apply border-border scroll-smooth;
   }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-base text-body;
+  }
+
+  /* Headings take the strongest text colour; everything else inherits the
+     body colour. Their size and weight are set where they are used. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-foreground;
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
   }
 }
 
@@ -66,10 +99,33 @@
    ========================================================================== */
 
 :root {
-  /* Sized so "Forward Deployed" holds one line from tablets up (the line is
-     about 8.3em wide), and so the longest single word fits the narrowest
-     phones, where the headline breaks into three lines. */
-  --hero: clamp(2.75rem, max(10.6vw, min(17vw, 4.75rem)), 9.3rem);
+  /* Type scale: a major third (each step is 1.25 times the last) from a 1rem
+     base. Every font size on the site is one of these; Tailwind's text-*
+     utilities map onto them in tailwind.config.ts. */
+  --step--1: 0.8rem; /* 12.8px  captions, labels, controls */
+  --step-0: 1rem; /* 16px  body */
+  --step-1: 1.25rem; /* 20px  item titles, leads */
+  --step-2: 1.5625rem; /* 25px  small headings, leads */
+  --step-3: 1.9531rem; /* 31.25px  sub-section headings */
+  --step-4: 2.4414rem; /* 39.06px */
+  --step-5: 3.0518rem; /* 48.83px  section headings */
+  --step-6: 3.8147rem; /* 61.04px */
+  --step-7: 4.7684rem; /* 76.29px */
+  --step-8: 5.9605rem; /* 95.37px */
+  --step-9: 7.4506rem; /* 119.21px */
+  --step-10: 9.3132rem; /* 149.01px */
+  --step-11: 11.6415rem; /* 186.26px */
+
+  /* The hero headline is fluid between steps of the scale: its floor, its
+     plateau on phones and its ceiling are steps 4, 7 and 10. Sized so
+     "Forward Deployed" holds one line from tablets up (the line is about
+     8.3em wide), and so the longest single word fits the narrowest phones,
+     where the headline breaks into three lines. */
+  --hero: clamp(
+    var(--step-4),
+    max(10.6vw, min(17vw, var(--step-7))),
+    var(--step-10)
+  );
 }
 
 html {
@@ -78,12 +134,12 @@ html {
 
 @layer base {
   ::selection {
-    background: hsl(var(--foreground));
-    color: hsl(var(--background));
+    background: oklch(var(--foreground));
+    color: oklch(var(--background));
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid oklch(var(--ring));
     outline-offset: 3px;
   }
 
@@ -108,7 +164,7 @@ html {
     right: 0.75rem;
     bottom: -1px;
     height: 1px;
-    background: hsl(var(--foreground));
+    background: oklch(var(--foreground));
     transform-origin: left center;
     transform: scaleX(0);
   }
@@ -209,7 +265,7 @@ html {
     z-index: -1;
     background: radial-gradient(
       26rem circle at var(--mx, 50%) var(--my, 50%),
-      hsl(var(--foreground) / 0.07),
+      oklch(var(--foreground) / 0.07),
       transparent 62%
     );
   }
@@ -219,7 +275,7 @@ html {
     padding: 1px;
     background: radial-gradient(
       16rem circle at var(--mx, 50%) var(--my, 50%),
-      hsl(var(--foreground) / 0.55),
+      oklch(var(--foreground) / 0.55),
       transparent 68%
     );
     -webkit-mask:
@@ -242,7 +298,7 @@ html {
 
   .visual {
     background-image: radial-gradient(
-      hsl(var(--foreground) / 0.09) 1px,
+      oklch(var(--foreground) / 0.09) 1px,
       transparent 1px
     );
     background-size: 18px 18px;
@@ -422,7 +478,7 @@ html {
   .pipe-loop {
     position: relative;
     padding: var(--pad);
-    border: 1px dashed hsl(var(--foreground) / 0.25);
+    border: 1px dashed oklch(var(--foreground) / 0.25);
     border-radius: 1rem;
   }
 
@@ -430,9 +486,9 @@ html {
     position: absolute;
     left: 1rem;
     padding-inline: 0.5rem;
-    background: hsl(var(--background));
-    font-size: 0.75rem;
-    color: hsl(var(--muted-foreground));
+    background: oklch(var(--background));
+    font-size: var(--step--1);
+    color: oklch(var(--muted-foreground));
     white-space: nowrap;
   }
 
@@ -457,7 +513,7 @@ html {
     bottom: 100%;
     width: 1px;
     height: var(--arrow, var(--gap));
-    background: hsl(var(--foreground) / 0.3);
+    background: oklch(var(--foreground) / 0.3);
   }
 
   .pipe-node[data-link]::after {
@@ -467,8 +523,8 @@ html {
     bottom: calc(100% + 3px);
     width: 6px;
     height: 6px;
-    border-right: 1px solid hsl(var(--foreground) / 0.6);
-    border-bottom: 1px solid hsl(var(--foreground) / 0.6);
+    border-right: 1px solid oklch(var(--foreground) / 0.6);
+    border-bottom: 1px solid oklch(var(--foreground) / 0.6);
     transform: translateX(-2.5px) rotate(45deg);
   }
 
@@ -480,7 +536,7 @@ html {
     width: 6px;
     height: 6px;
     border-radius: 9999px;
-    background: hsl(var(--foreground) / 0.2);
+    background: oklch(var(--foreground) / 0.2);
   }
 
   @media (min-width: 640px) {
@@ -545,25 +601,25 @@ html {
     @keyframes pipe-node {
       0%,
       13% {
-        border-color: hsl(var(--foreground) / 0.7);
+        border-color: oklch(var(--foreground) / 0.7);
       }
 
       18%,
       100% {
-        border-color: hsl(var(--border));
+        border-color: oklch(var(--border));
       }
     }
 
     @keyframes pipe-light {
       0%,
       13% {
-        background: hsl(var(--foreground));
-        box-shadow: 0 0 0 4px hsl(var(--foreground) / 0.15);
+        background: oklch(var(--foreground));
+        box-shadow: 0 0 0 4px oklch(var(--foreground) / 0.15);
       }
 
       18%,
       100% {
-        background: hsl(var(--foreground) / 0.2);
+        background: oklch(var(--foreground) / 0.2);
         box-shadow: none;
       }
     }
@@ -586,7 +642,7 @@ html {
 
   .outline-num {
     color: transparent;
-    -webkit-text-stroke: 1px hsl(var(--foreground) / 0.3);
+    -webkit-text-stroke: 1px oklch(var(--foreground) / 0.3);
     font-variant-numeric: tabular-nums;
   }
 
@@ -690,11 +746,11 @@ html {
     writing-mode: vertical-rl;
     transform: translateY(-50%) rotate(180deg);
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.6875rem;
+    font-size: var(--step--1);
     letter-spacing: 0.06em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    color: hsl(var(--muted-foreground));
+    color: oklch(var(--muted-foreground));
     pointer-events: none;
   }
 
@@ -966,7 +1022,7 @@ html {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 9999px;
-    background: hsl(var(--signal));
+    background: oklch(var(--signal));
   }
 
   .swarm-seed-dot::before,
@@ -975,15 +1031,15 @@ html {
     position: absolute;
     inset: -1.75rem;
     border-radius: 9999px;
-    border: 1px solid hsl(var(--signal) / 0.7);
+    border: 1px solid oklch(var(--signal) / 0.7);
     opacity: 0;
   }
 
   .swarm-seed-text {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.75rem;
+    font-size: var(--step--1);
     letter-spacing: 0.06em;
-    color: hsl(var(--muted-foreground));
+    color: oklch(var(--muted-foreground));
   }
 
   @media (prefers-reduced-motion: no-preference) {

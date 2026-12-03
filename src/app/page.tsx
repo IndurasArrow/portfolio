@@ -77,19 +77,19 @@ function Block({
         <div className="reveal flex items-end justify-between gap-6">
           <h2
             id={`${id}-title`}
-            className="min-w-0 text-5xl font-light tracking-tight"
+            className="min-w-0 text-5xl font-light"
           >
             {title}
           </h2>
           <span
             aria-hidden="true"
-            className="outline-num shrink-0 text-6xl font-light leading-[0.8] tracking-tighter sm:text-7xl md:text-8xl"
+            className="outline-num shrink-0 text-6xl font-light leading-[0.8] !tracking-tighter sm:text-7xl sm:leading-none md:text-8xl"
           >
             {index}
           </span>
         </div>
         {intro && (
-          <p className="reveal mt-5 max-w-2xl text-muted-foreground">{intro}</p>
+          <p className="reveal mt-5 max-w-lg">{intro}</p>
         )}
         <div className="mt-10">{children}</div>
       </div>
@@ -160,7 +160,7 @@ export default function Home() {
             className="fade-up mb-5 mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3"
             style={delay(500)}
           >
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
               <span className="flex items-center gap-2 text-foreground">
                 <span
                   aria-hidden="true"
@@ -210,11 +210,11 @@ export default function Home() {
               prefix={`${site.name},`}
             />
             <div
-              className="fade-up mt-5 max-w-sm text-base text-muted-foreground lg:absolute lg:bottom-[calc(var(--hero)*0.17)] lg:left-[calc(var(--hero)*4.62)] lg:mt-0 lg:max-w-[21rem] lg:text-sm xl:max-w-[19rem]"
+              className="fade-up mt-5 max-w-sm text-base lg:absolute lg:bottom-[calc(var(--hero)*0.17)] lg:left-[calc(var(--hero)*4.62)] lg:mt-0 lg:max-w-[21rem] lg:text-xs lg:leading-[1.4] xl:max-w-[19rem]"
               style={delay(650)}
             >
               <p>{hero.body}</p>
-              <p className="mt-3">
+              <p className="mt-3 lg:mt-2">
                 Lately: <LatelyWord items={hero.rotating} />
               </p>
             </div>
@@ -250,7 +250,7 @@ export default function Home() {
               >
                 <dt
                   className={cn(
-                    "reveal order-2 text-2xl font-light leading-snug tracking-tight md:text-3xl lg:order-none lg:col-span-4 lg:row-start-2",
+                    "reveal order-2 text-2xl font-normal leading-snug text-foreground md:text-3xl md:font-light lg:order-none lg:col-span-4 lg:row-start-2",
                     i % 2 === 1 ? "lg:col-start-1" : "lg:col-start-9",
                   )}
                 >
@@ -264,7 +264,7 @@ export default function Home() {
                     i % 2 === 1 ? "lg:col-start-5" : "lg:col-start-1",
                   )}
                 >
-                  <span className="stage-fallback text-7xl font-light tracking-tighter sm:text-8xl lg:text-[11rem]">
+                  <span className="stage-fallback text-7xl font-light !tracking-tighter text-foreground sm:text-8xl lg:text-11xl">
                     {figure}
                   </span>
                 </dd>
@@ -275,7 +275,7 @@ export default function Home() {
                   )}
                 >
                   {metric.graphic && <StatGraphicView graphic={metric.graphic} />}
-                  <p className="mt-4 max-w-[19rem] text-sm text-muted-foreground">
+                  <p className="mt-4 max-w-[19rem] text-xs text-muted-foreground">
                     {metric.detail}
                   </p>
                 </dd>
@@ -288,20 +288,20 @@ export default function Home() {
       {/* -------------------------------------------------------- Services */}
       <Block id="services" index="01" title="Work with me" intro={engage.intro}>
         <Offers />
-        <h3 className="reveal mt-16 text-3xl font-light tracking-tight">
+        <h3 className="reveal mt-16 text-3xl font-light">
           {engage.handling.title}
         </h3>
         <dl className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {engage.handling.points.map((point) => (
             <div key={point.title} className="reveal border-t pt-5">
-              <dt className="text-lg">{point.title}</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
+              <dt className="text-xl font-medium text-foreground">{point.title}</dt>
+              <dd className="mt-2">
                 {point.text}
               </dd>
             </div>
           ))}
         </dl>
-        <p className="reveal mt-10 max-w-2xl text-muted-foreground">
+        <p className="reveal mt-10 max-w-lg">
           {engage.start}
         </p>
         <div className="reveal mt-6 flex flex-wrap gap-3">
@@ -334,7 +334,7 @@ export default function Home() {
       <div className="w-full overflow-x-clip py-10 md:py-16" aria-hidden="true">
         <Marquee
           items={domains.map((domain) => domain.title)}
-          className="text-7xl font-light tracking-tight text-foreground/50 md:text-9xl"
+          className="text-7xl font-light text-faint md:text-9xl"
         />
       </div>
 
@@ -346,10 +346,10 @@ export default function Home() {
       >
         <DomainExplorer />
 
-        <h3 className="reveal mt-24 text-3xl font-light tracking-tight">
+        <h3 className="reveal mt-24 text-3xl font-light">
           Coverage
         </h3>
-        <p className="reveal mt-3 max-w-2xl text-muted-foreground">
+        <p className="reveal mt-3 max-w-lg">
           Every project against every domain. Most of them sit in more than
           one.
         </p>
@@ -357,7 +357,7 @@ export default function Home() {
           <CoverageMatrix />
         </div>
 
-        <h3 className="reveal mt-24 text-3xl font-light tracking-tight">
+        <h3 className="reveal mt-24 text-3xl font-light">
           The full stack
         </h3>
         <Tabs defaultValue={skills[0]?.group} className="reveal mt-6">
@@ -375,7 +375,7 @@ export default function Home() {
                   <li key={item}>
                     <Badge
                       variant="outline"
-                      className="px-3 py-1.5 text-sm font-normal"
+                      className="px-3 py-1.5 font-normal"
                     >
                       {item}
                     </Badge>
@@ -405,8 +405,8 @@ export default function Home() {
               key={fact.label}
               className="reveal flex flex-col-reverse justify-end gap-3"
             >
-              <dt className="max-w-xs text-sm text-muted-foreground">{fact.label}</dt>
-              <dd className="text-6xl font-light tracking-tight md:text-7xl">
+              <dt className="max-w-xs text-xs text-muted-foreground">{fact.label}</dt>
+              <dd className="text-6xl font-light tabular-nums text-foreground md:text-7xl">
                 <CountUp value={fact.value} />
               </dd>
             </div>
@@ -422,7 +422,7 @@ export default function Home() {
         shape="strands"
         shapeLabel={`${timeline.year} workstreams`}
       >
-        <p className="max-w-4xl text-2xl font-light leading-snug tracking-tight md:text-4xl md:leading-[1.2]">
+        <p className="max-w-4xl text-2xl font-normal leading-snug text-foreground md:text-4xl md:font-light md:leading-tight">
           {about.split(" ").map((word, i) => (
             <span key={i} className="word">
               {word}{" "}
@@ -430,10 +430,10 @@ export default function Home() {
           ))}
         </p>
 
-        <h3 className="reveal mt-24 text-3xl font-light tracking-tight">
+        <h3 className="reveal mt-24 text-3xl font-light">
           {timeline.year}, in parallel
         </h3>
-        <p className="reveal mt-3 max-w-2xl text-muted-foreground">
+        <p className="reveal mt-3 max-w-lg">
           {timeline.rows.length} workstreams with month-level dates, and{" "}
           {timeline.undated.length} more dated to the year. Select one to open
           it.
@@ -444,14 +444,14 @@ export default function Home() {
 
         <div className="mt-20 grid gap-x-10 gap-y-16 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <h3 className="reveal text-3xl font-light tracking-tight">
+            <h3 className="reveal text-3xl font-light">
               Experience
             </h3>
             <Experience />
           </div>
 
           <div className="lg:col-span-4">
-            <h3 className="reveal text-3xl font-light tracking-tight">
+            <h3 className="reveal text-3xl font-light">
               Education
             </h3>
             <Education />
@@ -464,7 +464,7 @@ export default function Home() {
         <Marquee
           items={tools}
           reverse
-          className="text-2xl font-light text-foreground/50 md:text-3xl"
+          className="text-2xl font-normal text-faint md:text-3xl md:font-light"
         />
       </div>
 
@@ -482,12 +482,12 @@ export default function Home() {
           />
           {engage.status}
         </p>
-        <p className="reveal mt-3 max-w-2xl text-muted-foreground">
+        <p className="reveal mt-3 max-w-lg">
           {engage.ask} Email is the best way to reach me.
         </p>
         <a
           href={enquiryHref(site.email)}
-          className="tap reveal group mt-6 inline-flex max-w-full items-center py-1 text-[clamp(1.1rem,5.6vw,5rem)] font-light leading-tight tracking-tight"
+          className="tap reveal group mt-6 inline-flex max-w-full items-center py-1 text-[length:clamp(var(--step-0),5.6vw,var(--step-7))] font-normal leading-tight tracking-[-0.02em] text-foreground sm:font-light"
         >
           <span className="bg-gradient-to-r from-foreground to-foreground bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 ease-out group-hover:bg-[length:100%_1px]">
             {site.email}
@@ -524,23 +524,23 @@ export default function Home() {
 
         <dl className="reveal mt-16 grid gap-x-10 gap-y-6 border-t pt-6 sm:grid-cols-3">
           <div>
-            <dt className="text-sm text-muted-foreground">Currently</dt>
+            <dt className="text-xs text-muted-foreground">Currently</dt>
             <dd className="mt-1">
               {site.role}, {site.employer}
             </dd>
           </div>
           <div>
-            <dt className="text-sm text-muted-foreground">Based in</dt>
+            <dt className="text-xs text-muted-foreground">Based in</dt>
             <dd className="mt-1">{site.location}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted-foreground">Time zone</dt>
+            <dt className="text-xs text-muted-foreground">Time zone</dt>
             <dd className="mt-1">{site.timezone}</dd>
           </div>
         </dl>
       </Block>
 
-      <footer className="flex w-11/12 max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-4 text-sm text-muted-foreground">
+      <footer className="flex w-11/12 max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-4 text-xs text-muted-foreground">
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>

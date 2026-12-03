@@ -12,7 +12,7 @@ export function CoverageMatrix() {
 
   return (
     <InView>
-      <table className="w-full table-fixed border-collapse text-sm">
+      <table className="w-full table-fixed border-collapse text-xs">
         <caption className="sr-only">
           Which domains each project falls in
         </caption>
@@ -71,7 +71,7 @@ export function CoverageMatrix() {
               Projects
             </th>
             {domains.map((domain) => (
-              <td key={domain.id} className="py-3 text-center text-lg font-light">
+              <td key={domain.id} className="py-3 text-center text-xl tabular-nums text-foreground">
                 {projects.filter((p) => p.domains.includes(domain.id)).length}
               </td>
             ))}

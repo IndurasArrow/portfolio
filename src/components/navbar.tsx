@@ -91,7 +91,7 @@ export default function Navbar() {
             asked for by voice as it reads. */}
         <a
           href={home || "#top"}
-          className="tap inline-flex cursor-pointer items-center py-2 pl-1.5 pr-1.5 text-sm sm:pl-0"
+          className="tap inline-flex cursor-pointer items-center py-2 pl-1.5 pr-1.5 text-xs font-medium text-foreground sm:pl-0"
         >
           <span className="hidden md:block">
             {site.name}
@@ -120,7 +120,7 @@ export default function Navbar() {
                   data-nav={item.id}
                   aria-current={active === item.id ? "true" : undefined}
                   className={cn(
-                    "tap relative inline-flex items-center justify-center rounded-md px-1.5 py-1.5 text-sm transition-colors min-[360px]:px-2 sm:px-2.5 md:px-3",
+                    "tap relative inline-flex items-center justify-center rounded-md px-1.5 py-1.5 text-xs transition-colors min-[360px]:px-2 sm:px-2.5 md:px-3",
                     active === item.id
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground",

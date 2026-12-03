@@ -12,11 +12,11 @@ export default function NotFound() {
       id="main"
       className="mx-auto flex min-h-[100svh] w-11/12 max-w-7xl flex-col justify-end pb-16 pt-32"
     >
-      <p className="text-sm text-muted-foreground">404</p>
-      <h1 className="mt-4 text-clamp font-normal leading-[100%] tracking-[-0.02em]">
+      <p className="text-xs text-muted-foreground">404</p>
+      <h1 className="mt-4 text-hero font-normal">
         Not here
       </h1>
-      <p className="mt-6 max-w-md text-muted-foreground">
+      <p className="mt-6 max-w-md">
         There is nothing at this address. Everything on this site lives on the
         home page.
       </p>

@@ -103,6 +103,9 @@ Audited against WCAG 2.2 AA with axe-core and by hand, in both themes, from
   swarm, loaded after the page is interactive
 - Lenis for smooth scrolling
 - Inter through `next/font`
+- Type on a major-third scale (each size 1.25 times the last, from 1rem) and
+  colour as OKLCH tokens; both are defined at the top of
+  `src/app/globals.css` and mapped to utilities in `tailwind.config.ts`
 
 ## Run it
 

@@ -49,14 +49,14 @@ export function Experience() {
               className={cn(
                 "absolute left-0 top-7 h-[0.6875rem] w-[0.6875rem] rounded-full border",
                 role.current
-                  ? "border-signal bg-signal shadow-[0_0_0_4px_hsl(var(--signal)/0.18)]"
+                  ? "border-signal bg-signal shadow-[0_0_0_4px_oklch(var(--signal)/0.18)]"
                   : "border-foreground/40 bg-background",
               )}
             />
             <GlowCard tilt={0} className="p-5 md:p-7">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                 <h4 className="text-xl font-medium md:text-2xl">{role.title}</h4>
-                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                <p className="flex items-center gap-2 text-xs text-muted-foreground">
                   {role.current && (
                     <span
                       aria-hidden="true"
@@ -86,7 +86,7 @@ export function Experience() {
 
               <ul className="mt-5 space-y-2">
                 {role.points.map((point) => (
-                  <li key={point} className="leading-relaxed">
+                  <li key={point}>
                     {point}
                   </li>
                 ))}
@@ -96,30 +96,30 @@ export function Experience() {
                 <>
                   <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-3">
                     <div className="flex flex-col-reverse justify-end gap-1">
-                      <dt className="text-sm text-muted-foreground">
+                      <dt className="text-xs text-muted-foreground">
                         Workstreams, client and internal
                       </dt>
-                      <dd className="text-4xl font-light tracking-tight md:text-5xl">
+                      <dd className="text-4xl font-light text-foreground md:text-5xl">
                         {streams.length}
                       </dd>
                     </div>
                     <div className="flex flex-col-reverse justify-end gap-1">
-                      <dt className="text-sm text-muted-foreground">
+                      <dt className="text-xs text-muted-foreground">
                         Of {domains.length} domains worked in
                       </dt>
-                      <dd className="text-4xl font-light tracking-tight md:text-5xl">
+                      <dd className="text-4xl font-light text-foreground md:text-5xl">
                         {covered.size}
                       </dd>
                     </div>
                     <div className="col-span-2 flex flex-col-reverse justify-end gap-1 sm:col-span-1">
-                      <dt className="text-sm text-muted-foreground">In the role</dt>
-                      <dd className="text-4xl font-light tracking-tight md:text-5xl">
+                      <dt className="text-xs text-muted-foreground">In the role</dt>
+                      <dd className="text-4xl font-light text-foreground md:text-5xl">
                         {length(role)}
                       </dd>
                     </div>
                   </dl>
 
-                  <h5 className="mt-7 text-sm text-muted-foreground">
+                  <h5 className="mt-7 text-xs text-muted-foreground">
                     Workstreams. Select one to open its case study.
                   </h5>
                   <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
@@ -132,7 +132,7 @@ export function Experience() {
                         >
                           <span className="min-w-0">
                             <span className="block">{project.title}</span>
-                            <span className="block text-sm text-muted-foreground">
+                            <span className="block text-xs text-muted-foreground">
                               {project.highlight ?? project.period}
                             </span>
                           </span>
@@ -161,13 +161,13 @@ export function Education() {
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h4 className="text-xl font-medium">{item.title}</h4>
               {item.year && (
-                <span className="text-sm text-muted-foreground">{item.year}</span>
+                <span className="text-xs text-muted-foreground">{item.year}</span>
               )}
             </div>
             <p className="mt-1 text-muted-foreground">{item.school}</p>
             <dl className="mt-6 flex flex-col-reverse gap-1 border-t pt-5">
-              <dt className="text-sm text-muted-foreground">{item.figure.label}</dt>
-              <dd className="text-4xl font-light tracking-tight md:text-5xl">
+              <dt className="text-xs text-muted-foreground">{item.figure.label}</dt>
+              <dd className="text-4xl font-light text-foreground md:text-5xl">
                 {item.figure.value}
               </dd>
             </dl>

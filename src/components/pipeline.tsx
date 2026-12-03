@@ -19,12 +19,12 @@ function Node({
       data-link={link}
       style={{ "--i": order } as CSSProperties}
     >
-      <div className="flex items-center justify-between text-sm text-muted-foreground">
+      <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>{String(order + 1).padStart(2, "0")}</span>
         <span className="pipe-light" aria-hidden="true" />
       </div>
       <h3 className="mt-3 font-medium leading-snug">{stage.title}</h3>
-      <p className="mt-1 text-sm text-muted-foreground">{stage.text}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{stage.text}</p>
       <div className="mt-auto pt-3">
         <Badge variant={mine ? "default" : "outline"} className="font-normal">
           {mine ? "Me" : "Sub-agent"}

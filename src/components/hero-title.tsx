@@ -75,7 +75,7 @@ export function HeroTitle({
     <h1
       ref={ref}
       id={id}
-      className="text-clamp font-normal leading-[100%] tracking-[-0.02em]"
+      className="text-hero font-normal"
     >
       <span className="sr-only">
         {prefix} {lines.join(" ")}

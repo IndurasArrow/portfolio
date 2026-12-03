@@ -145,10 +145,10 @@ export function FigureView({ figure }: { figure: Figure }) {
   return (
     <InView>
       <figure className="mt-10 rounded-xl border p-5 md:p-6">
-        <figcaption className="mb-5 font-medium">{figure.title}</figcaption>
+        <figcaption className="mb-5 font-medium text-foreground">{figure.title}</figcaption>
         <FigureBody figure={figure} />
         {figure.note && (
-          <p className="mt-5 text-sm text-muted-foreground">{figure.note}</p>
+          <p className="mt-5 text-xs text-muted-foreground">{figure.note}</p>
         )}
       </figure>
     </InView>
@@ -173,9 +173,9 @@ function FigureBody({ figure }: { figure: Figure }) {
                 {i + 1}
               </span>
               <span className="sm:mt-3 sm:block">
-                <span className="block font-medium leading-snug">{step.title}</span>
+                <span className="block font-medium leading-snug text-foreground">{step.title}</span>
                 {step.text && (
-                  <span className="mt-1 block text-sm text-muted-foreground">
+                  <span className="mt-1 block text-xs text-muted-foreground">
                     {step.text}
                   </span>
                 )}
@@ -191,9 +191,9 @@ function FigureBody({ figure }: { figure: Figure }) {
         <div className="space-y-6">
           {figure.rows.map((row, i) => (
             <div key={row.label}>
-              <div className="mb-2 flex items-baseline justify-between text-sm">
+              <div className="mb-2 flex items-baseline justify-between text-xs">
                 <span className="text-muted-foreground">{row.label}</span>
-                <span className="text-lg font-medium tabular-nums">
+                <span className="text-xl font-medium tabular-nums text-foreground">
                   {row.from} <span className="text-muted-foreground">→</span>{" "}
                   {row.toLabel ?? row.to}
                 </span>
@@ -227,15 +227,15 @@ function FigureBody({ figure }: { figure: Figure }) {
       return (
         <div className="grid items-center gap-6 sm:grid-cols-2">
           <div>
-            <p className="text-4xl font-light tracking-tight sm:text-5xl md:text-6xl">
-              <span className="mr-2 text-xl text-muted-foreground">about</span>
+            <p className="text-4xl font-light text-foreground sm:text-5xl md:text-6xl">
+              <span className="mr-2 text-xl font-normal text-muted-foreground">about</span>
               {percent(figure.part, figure.whole)}%
             </p>
-            <p className="mt-3 flex items-center gap-2.5 text-sm">
+            <p className="mt-3 flex items-center gap-2.5 text-xs">
               <span className="h-2 w-2 rounded-full bg-foreground" />
               {figure.partLabel}
             </p>
-            <p className="mt-1 flex items-center gap-2.5 text-sm text-muted-foreground">
+            <p className="mt-1 flex items-center gap-2.5 text-xs text-muted-foreground">
               <span className="h-2 w-2 rounded-full bg-foreground/20" />
               {figure.wholeLabel}
             </p>
@@ -297,7 +297,7 @@ function FigureBody({ figure }: { figure: Figure }) {
                 key={i}
                 className={
                   name
-                    ? "iv flex aspect-[3/2] items-center justify-center rounded-md border border-foreground/50 bg-foreground/5 text-xs sm:text-sm"
+                    ? "iv flex aspect-[3/2] items-center justify-center rounded-md border border-foreground/50 bg-foreground/5 text-xs"
                     : "iv aspect-[3/2] rounded-md border border-dashed border-foreground/20"
                 }
                 style={n(i, "35ms")}
@@ -314,8 +314,8 @@ function FigureBody({ figure }: { figure: Figure }) {
         <dl className="flex flex-wrap gap-x-12 gap-y-6">
           {figure.items.map((item, i) => (
             <div key={item.unit} className="iv flex flex-col-reverse gap-1" style={n(i, "140ms")}>
-              <dt className="text-sm text-muted-foreground">{item.unit}</dt>
-              <dd className="text-3xl font-light tracking-tight sm:text-4xl md:text-5xl">
+              <dt className="text-xs text-muted-foreground">{item.unit}</dt>
+              <dd className="text-3xl font-light text-foreground sm:text-4xl md:text-5xl">
                 {item.value}
               </dd>
             </div>

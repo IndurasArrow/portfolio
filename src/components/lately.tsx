@@ -196,7 +196,7 @@ export function LatelyRail({
             )}
             <span
               className={cn(
-                "mt-3 hidden text-sm leading-snug transition-colors md:block",
+                "mt-3 hidden text-xs leading-snug transition-colors md:block",
                 current
                   ? "text-foreground"
                   : "text-muted-foreground group-hover:text-foreground",

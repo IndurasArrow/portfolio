@@ -34,20 +34,20 @@ export function CaseStudy({ id }: { id: string }) {
         />
         <Link
           href="/#work"
-          className="tap inline-flex items-center gap-2 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="tap inline-flex items-center gap-2 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeftIcon />
           All work
         </Link>
         {/* Kept clear of the swarm's stage on wide screens. */}
         <div className="lg:pr-40">
-          <p className="mt-6 text-sm text-muted-foreground">
+          <p className="mt-6 text-xs text-muted-foreground">
             {project.domains.map(domainTitle).join(", ")}
           </p>
-          <h1 className="mt-1 text-4xl font-light tracking-tight md:text-5xl">
+          <h1 className="mt-1 text-4xl font-light md:text-5xl">
             {project.title}
           </h1>
-          <p className="mt-3 max-w-2xl text-muted-foreground">
+          <p className="mt-3 max-w-lg">
             {project.summary}
           </p>
         </div>
@@ -75,12 +75,12 @@ export function CaseStudy({ id }: { id: string }) {
                   i === 1 && "sm:items-end sm:text-right",
                 )}
               >
-                <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="flex items-center gap-2 text-xs text-muted-foreground">
                   {i === 0 && icon}
                   {label}
                   {i === 1 && icon}
                 </span>
-                <span className="text-lg">{item.title}</span>
+                <span className="text-xl font-medium text-foreground">{item.title}</span>
               </Link>
             ),
         )}

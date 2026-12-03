@@ -20,10 +20,10 @@ export function Offers() {
             key={offer.id}
             className="reveal grid gap-x-10 gap-y-3 border-b py-7 lg:grid-cols-12 lg:items-baseline"
           >
-            <h3 className="text-2xl font-light tracking-tight md:text-3xl lg:col-span-4">
+            <h3 className="text-2xl font-normal md:text-3xl md:font-light lg:col-span-4">
               {offer.title}
             </h3>
-            <p className="max-w-xl leading-relaxed text-muted-foreground lg:col-span-5">
+            <p className="max-w-lg lg:col-span-5">
               {offer.text}
             </p>
             {proof && (
@@ -33,12 +33,12 @@ export function Offers() {
                 className="tap group/item flex cursor-pointer items-center justify-between gap-4 text-left lg:col-span-3"
               >
                 <span className="min-w-0">
-                  <span className="block text-sm text-muted-foreground">
+                  <span className="block text-xs text-muted-foreground">
                     Done before
                   </span>
-                  <span className="block">{proof.title}</span>
+                  <span className="block text-foreground">{proof.title}</span>
                   {proof.highlight && (
-                    <span className="block text-sm text-muted-foreground">
+                    <span className="block text-xs text-muted-foreground">
                       {proof.highlight}
                     </span>
                   )}

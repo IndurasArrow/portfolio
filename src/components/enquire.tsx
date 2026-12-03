@@ -25,7 +25,7 @@ export function Enquire({
         className,
       )}
     >
-      <p className="text-xl font-light tracking-tight md:text-2xl">{line}</p>
+      <p className="text-xl text-foreground md:text-2xl">{line}</p>
       <Button asChild className="tap gap-2">
         <a href={enquiryHref(site.email, about)}>
           Write to me about it

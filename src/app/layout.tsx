@@ -118,7 +118,7 @@ export default function RootLayout({
         >
           <a
             href="#main"
-            className="tap fixed left-4 top-[-4rem] z-[60] inline-flex items-center rounded-md bg-foreground px-3 py-2 text-sm text-background transition-[top] focus:top-4"
+            className="tap fixed left-4 top-[-4rem] z-[60] inline-flex items-center rounded-md bg-foreground px-3 py-2 text-xs font-medium text-background transition-[top] focus:top-4"
           >
             Skip to content
           </a>

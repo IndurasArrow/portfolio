@@ -119,21 +119,21 @@ export function WorkGrid() {
 
                 {wide ? (
                   <div className="px-1.5 pb-2 pt-4 md:px-0 md:pb-0 md:pt-6 lg:pt-0">
-                    <p className="text-sm text-muted-foreground">{project.period}</p>
-                    <h3 className="mt-2 text-3xl font-light tracking-tight md:text-4xl">
+                    <p className="text-xs text-muted-foreground">{project.period}</p>
+                    <h3 className="mt-2 text-3xl font-light md:text-4xl">
                       {project.title}
                     </h3>
-                    <p className="mt-3 max-w-md text-muted-foreground">{project.lead}</p>
+                    <p className="mt-3 max-w-md">{project.lead}</p>
                     <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-6">
                       {project.metrics?.slice(0, 4).map((metric) => (
                         <div
                           key={metric.label}
                           className="flex flex-col-reverse justify-end gap-1.5"
                         >
-                          <dt className="text-sm text-muted-foreground">
+                          <dt className="text-xs text-muted-foreground">
                             {metric.label}
                           </dt>
-                          <dd className="text-3xl font-light tracking-tight sm:text-4xl">
+                          <dd className="text-3xl font-light text-foreground sm:text-4xl">
                             {metric.value}
                           </dd>
                         </div>
@@ -145,7 +145,7 @@ export function WorkGrid() {
                     <h3 className="ml-1.5 mt-3 text-xl font-medium">
                       {project.title}
                     </h3>
-                    <p className="ml-1.5 mt-1 text-sm text-muted-foreground">
+                    <p className="ml-1.5 mt-1">
                       {project.summary}
                     </p>
                   </>

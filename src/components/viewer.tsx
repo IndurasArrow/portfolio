@@ -237,13 +237,13 @@ function Viewer({
           )}
         >
           <div className="min-w-0">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {String(index + 1).padStart(2, "0")} /{" "}
               {String(projects.length).padStart(2, "0")}
               <span className="mx-2">·</span>
               {project.domains.map(domainTitle).join(", ")}
             </p>
-            <h2 id="viewer-title" className="text-2xl font-bold">
+            <h2 id="viewer-title" className="text-2xl font-medium">
               {project.title}
             </h2>
           </div>
@@ -346,10 +346,10 @@ export function Study({
           </div>
         </GlowCard>
 
-        <p className="mt-6 text-2xl font-light leading-snug tracking-tight">
+        <p className="mt-6 text-2xl leading-snug text-foreground">
           {study.tagline}
         </p>
-        <p className="mt-3 leading-relaxed text-muted-foreground">{study.brief}</p>
+        <p className="mt-3">{study.brief}</p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Focus">
           {study.focus.map((item) => (
             <li key={item}>
@@ -362,13 +362,13 @@ export function Study({
 
         {study.screens && (
           <>
-            <h2 className="mt-8 text-sm text-muted-foreground">
+            <h2 className="mt-8 text-xs text-muted-foreground">
               In the document, in order
             </h2>
             <ol className="mt-2 border-t">
               {study.screens.map((screen, i) => (
-                <li key={screen} className="flex gap-4 border-b py-2.5">
-                  <span className="w-4 shrink-0 text-sm tabular-nums leading-6 text-muted-foreground">
+                <li key={screen} className="flex items-baseline gap-4 border-b py-2.5">
+                  <span className="w-4 shrink-0 text-xs tabular-nums text-muted-foreground">
                     {i + 1}
                   </span>
                   <span>{screen}</span>
@@ -380,11 +380,11 @@ export function Study({
 
         <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-5">
           <div>
-            <dt className="text-sm text-muted-foreground">Kind</dt>
+            <dt className="text-xs text-muted-foreground">Kind</dt>
             <dd className="mt-1">Product-design study</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted-foreground">From</dt>
+            <dt className="text-xs text-muted-foreground">From</dt>
             <dd className="mt-1">B.Des, UX and UI</dd>
           </div>
         </dl>
@@ -458,7 +458,7 @@ export function Detail({ project }: { project: Project }) {
         </Card>
       )}
 
-      <p className="mt-6 text-sm text-muted-foreground">
+      <p className="mt-6 text-xs text-muted-foreground">
         {project.period}
         {project.role && (
           <>
@@ -470,7 +470,7 @@ export function Detail({ project }: { project: Project }) {
         )}
       </p>
       {project.lead && (
-        <p className="mt-2 text-xl font-light leading-relaxed md:text-2xl md:leading-relaxed">
+        <p className="mt-2 text-xl leading-normal text-foreground md:text-2xl md:leading-normal">
           {project.lead}
         </p>
       )}
@@ -479,11 +479,11 @@ export function Detail({ project }: { project: Project }) {
         <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t pt-8">
           {project.metrics.map((metric) => (
             <div key={metric.label} className="flex flex-col-reverse justify-end gap-2">
-              <dt className="text-sm text-muted-foreground">{metric.label}</dt>
-              <dd className="text-3xl font-light tracking-tight sm:text-4xl md:text-5xl">
+              <dt className="text-xs text-muted-foreground">{metric.label}</dt>
+              <dd className="text-3xl font-light text-foreground sm:text-4xl md:text-5xl">
                 {metric.value}
                 {metric.unit && (
-                  <span className="ml-1.5 text-xl text-muted-foreground">
+                  <span className="ml-1.5 text-xl font-normal text-muted-foreground">
                     {metric.unit}
                   </span>
                 )}
@@ -504,10 +504,10 @@ export function Detail({ project }: { project: Project }) {
           {project.points.map((point) => (
             <div
               key={point.tag}
-              className="grid gap-x-6 gap-y-1 border-b py-4 sm:grid-cols-[7.5rem_1fr]"
+              className="grid gap-x-6 gap-y-1 border-b py-4 sm:grid-cols-[7.5rem_1fr] sm:items-baseline"
             >
-              <dt className="text-sm text-muted-foreground">{point.tag}</dt>
-              <dd className="leading-relaxed">{point.text}</dd>
+              <dt className="text-xs text-muted-foreground">{point.tag}</dt>
+              <dd>{point.text}</dd>
             </div>
           ))}
         </dl>
@@ -517,7 +517,7 @@ export function Detail({ project }: { project: Project }) {
         <ul className="mt-8 flex flex-wrap gap-2" aria-label="Stack">
           {project.stack.map((item) => (
             <li key={item}>
-              <Badge variant="outline" className="px-3 py-1 text-sm font-normal">
+              <Badge variant="outline" className="px-3 py-1 font-normal">
                 {item}
               </Badge>
             </li>
@@ -550,14 +550,14 @@ function LatencyBars({ latency }: { latency: Latency }) {
   return (
     <figure className="mt-10 rounded-xl border p-5 md:p-6">
       <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <span className="font-medium">{latency.title}</span>
-        <span className="text-sm text-muted-foreground">Seconds, lower is better</span>
+        <span className="font-medium text-foreground">{latency.title}</span>
+        <span className="text-xs text-muted-foreground">Seconds, lower is better</span>
       </figcaption>
       <div role="img" aria-label={summary} className="space-y-5">
         <div>
-          <div className="mb-2 flex items-baseline justify-between text-sm">
+          <div className="mb-2 flex items-baseline justify-between text-xs">
             <span className="text-muted-foreground">Before</span>
-            <span className="text-lg font-medium tabular-nums">
+            <span className="text-xl font-medium tabular-nums text-foreground">
               {before.low}–{before.high} s
             </span>
           </div>
@@ -571,12 +571,12 @@ function LatencyBars({ latency }: { latency: Latency }) {
               style={{ width: at(before.low) }}
             />
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">{before.note}</p>
+          <p className="mt-2 text-xs text-muted-foreground">{before.note}</p>
         </div>
         <div>
-          <div className="mb-2 flex items-baseline justify-between text-sm">
+          <div className="mb-2 flex items-baseline justify-between text-xs">
             <span className="text-muted-foreground">After</span>
-            <span className="text-lg font-medium tabular-nums">
+            <span className="text-xl font-medium tabular-nums text-foreground">
               {after.median} s
             </span>
           </div>
@@ -596,7 +596,7 @@ function LatencyBars({ latency }: { latency: Latency }) {
               p90 {after.p90} s
             </span>
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">{after.note}</p>
+          <p className="mt-2 text-xs text-muted-foreground">{after.note}</p>
         </div>
       </div>
     </figure>

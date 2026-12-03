@@ -231,7 +231,7 @@ function Document() {
 function AppNode({ x, y }: { x: number; y: number }) {
   return (
     <g>
-      <rect x={x - 22} y={y - 17} width="44" height="34" rx="8" fill="hsl(var(--background))" />
+      <rect x={x - 22} y={y - 17} width="44" height="34" rx="8" fill="oklch(var(--background))" />
       <path d={`M${x - 11} ${y - 5}h22M${x - 11} ${y + 4}h13`} opacity=".6" />
     </g>
   );

@@ -68,18 +68,18 @@ export function DomainExplorer() {
                 if (next) document.getElementById(`domain-tab-${next.id}`)?.focus();
               }}
               className={cn(
-                "group flex cursor-pointer items-baseline gap-3 py-1.5 text-left text-3xl font-light tracking-tight transition-[color,transform] duration-300 ease-out sm:gap-4 sm:text-4xl md:text-5xl md:leading-[1.15]",
+                "group flex cursor-pointer items-baseline gap-3 py-1.5 text-left text-3xl font-light transition-[color,transform] duration-300 ease-out sm:gap-4 sm:text-4xl md:text-5xl md:leading-[1.15]",
                 selected
                   ? "text-foreground sm:translate-x-2"
-                  : "text-foreground/50 hover:text-foreground/75",
+                  : "text-faint hover:text-muted-foreground",
               )}
             >
-              <span className="w-6 shrink-0 text-sm tracking-normal text-muted-foreground">
+              <span className="w-6 shrink-0 text-xs font-normal text-muted-foreground">
                 {String(i + 1).padStart(2, "0")}
               </span>
               {item.title}
               {item.exploring && (
-                <span className="self-center rounded-md border px-1.5 py-0.5 text-xs tracking-normal text-muted-foreground">
+                <span className="self-center rounded-md border px-1.5 py-0.5 text-xs font-normal text-muted-foreground">
                   Exploring
                 </span>
               )}
@@ -104,14 +104,14 @@ export function DomainExplorer() {
           className="mt-4 p-6 md:p-8"
         >
           <div key={domain.id} className="fade-up">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {String(index + 1).padStart(2, "0")} /{" "}
               {String(domains.length).padStart(2, "0")}
             </p>
             <h3 className="mt-2 text-2xl font-medium">{domain.title}</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{domain.text}</p>
+            <p className="mt-3">{domain.text}</p>
 
-            <p className="mt-7 text-sm text-muted-foreground">Projects</p>
+            <p className="mt-7 text-xs text-muted-foreground">Projects</p>
             {related.length > 0 ? (
               <ul className="mt-2 flex flex-col">
                 {related.map((project) => (
@@ -135,7 +135,7 @@ export function DomainExplorer() {
             </p>
             )}
 
-            <p className="mt-7 text-sm text-muted-foreground">Tools</p>
+            <p className="mt-7 text-xs text-muted-foreground">Tools</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {domain.stack.map((item) => (
                 <li key={item}>
