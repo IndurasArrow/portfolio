@@ -32,6 +32,18 @@ export type Service = {
   stepsTitle: string;
   stepsIntro?: string;
   steps: { title: string; text: string }[];
+  /**
+   * The figures the page leads with, each taken from a case study: the
+   * project's id and the figure's place in its `metrics`. Nothing is typed
+   * twice, so a number here can never disagree with its case study.
+   */
+  numbers: [project: string, metric: number][];
+  /**
+   * Diagrams shown with the case studies, again taken from them: the
+   * project's id and the diagram's title there, or "latency" for its
+   * before-and-after bars.
+   */
+  diagrams?: { project: string; figure: string }[];
   /** Ids of the projects in `work.ts` that show this done. */
   proof: string[];
   faq: Question[];
@@ -86,6 +98,13 @@ export const services: Service[] = [
         text: "The whole branch is reviewed before the pull request, and the merge decision stays with me.",
       },
     ],
+    numbers: [
+      ["food-delivery", 0],
+      ["food-delivery", 2],
+      ["crm", 0],
+      ["speech-translation", 0],
+    ],
+    diagrams: [{ project: "food-delivery", figure: "Admin permissions" }],
     proof: ["food-delivery", "crm", "speech-translation"],
     faq: [
       {
@@ -156,6 +175,15 @@ export const services: Service[] = [
         text: "Azure Container Apps with Bicep, GitHub Actions CI and deploy runbooks.",
       },
     ],
+    numbers: [
+      ["speech-translation", 0],
+      ["speech-translation", 1],
+      ["vision", 0],
+    ],
+    diagrams: [
+      { project: "speech-translation", figure: "latency" },
+      { project: "rag-assistant", figure: "From question to answer" },
+    ],
     proof: ["speech-translation", "lc-checker", "vision", "education", "rag-assistant"],
     faq: [
       {
@@ -223,6 +251,10 @@ export const services: Service[] = [
         text: "Each discrepancy is flagged and cites its article.",
       },
     ],
+    numbers: [
+      ["lc-checker", 1],
+      ["lc-checker", 0],
+    ],
     proof: ["lc-checker", "demos", "rag-assistant"],
     faq: [
       {
@@ -288,6 +320,13 @@ export const services: Service[] = [
         text: "A change joins your main code only after review against its spec, and I approve every merge myself.",
       },
     ],
+    numbers: [
+      ["food-delivery", 0],
+      ["food-delivery", 1],
+      ["food-delivery", 2],
+      ["food-delivery", 3],
+    ],
+    diagrams: [{ project: "food-delivery", figure: "438 merged pull requests" }],
     proof: ["food-delivery", "crm", "ops"],
     faq: [
       {
@@ -354,6 +393,14 @@ export const services: Service[] = [
         text: "The way back stays open throughout.",
       },
     ],
+    numbers: [
+      ["crm", 0],
+      ["crm", 1],
+      ["crm", 3],
+    ],
+    diagrams: [
+      { project: "crm", figure: "Document store, S3 to Azure Blob" },
+    ],
     proof: ["crm", "speech-translation"],
     faq: [
       {
@@ -415,6 +462,15 @@ export const services: Service[] = [
         title: "The fixes",
         text: "Each fix is built in its own copy of the codebase and reviewed before it merges.",
       },
+    ],
+    numbers: [
+      ["ops", 0],
+      ["ops", 1],
+      ["crm", 2],
+    ],
+    diagrams: [
+      { project: "ops", figure: "The audit" },
+      { project: "crm", figure: "OCR check of payment records" },
     ],
     proof: ["ops", "crm", "food-delivery"],
     faq: [

@@ -540,7 +540,7 @@ export function Detail({ project }: { project: Project }) {
 }
 
 /** Before and after on one axis, in seconds. */
-function LatencyBars({ latency }: { latency: Latency }) {
+export function LatencyBars({ latency }: { latency: Latency }) {
   const { before, after, max } = latency;
   const at = (value: number) => `${(value / max) * 100}%`;
   const summary =

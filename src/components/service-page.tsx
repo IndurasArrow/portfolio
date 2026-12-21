@@ -4,9 +4,21 @@ import { Button } from "@/components/ui/button";
 import { enquiryHref } from "@/content/engage";
 import { services, type Service } from "@/content/services";
 import { site } from "@/content/site";
-import { projects } from "@/content/work";
+import {
+  projects,
+  type Figure,
+  type Latency,
+  type Project,
+} from "@/content/work";
 import { Enquire } from "./enquire";
 import { Faq } from "./faq";
+import { FigureView } from "./figures";
+import { LatencyBars } from "./viewer";
+
+type Diagram = { project: Project; key: string } & (
+  | { latency: Latency }
+  | { figure: Figure }
+);
 
 /**
  * A service on a page of its own, for someone who arrives from a search and
@@ -18,6 +30,25 @@ export function ServicePage({ service }: { service: Service }) {
     (id) => projects.find((project) => project.id === id) ?? [],
   );
   const others = services.filter((item) => item.id !== service.id);
+  const find = (id: string) => projects.find((project) => project.id === id);
+  // Figures and diagrams are read from the case studies, not repeated here.
+  const numbers = service.numbers.flatMap(([id, index]) => {
+    const project = find(id);
+    const metric = project?.metrics?.[index];
+    return project && metric ? [{ project, metric }] : [];
+  });
+  const diagrams = (service.diagrams ?? []).flatMap(
+    ({ project: id, figure }): Diagram[] => {
+      const project = find(id);
+      if (!project) return [];
+      if (figure === "latency")
+        return project.latency
+          ? [{ project, key: `${id}-latency`, latency: project.latency }]
+          : [];
+      const found = project.figures?.find((item) => item.title === figure);
+      return found ? [{ project, key: `${id}-${figure}`, figure: found }] : [];
+    },
+  );
 
   return (
     <main id="main" className="mt-24 flex w-full flex-col items-center pb-16">
@@ -80,6 +111,37 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </div>
 
+        {numbers.length > 0 && (
+          <section aria-label="In numbers" className="mt-16 md:mt-20">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-10 border-t pt-8 lg:grid-cols-4">
+              {numbers.map(({ project, metric }) => (
+                <div
+                  key={`${project.id}-${metric.label}`}
+                  className="flex flex-col-reverse justify-end gap-2"
+                >
+                  <dt className="max-w-[16rem] text-xs text-muted-foreground">
+                    {metric.label}
+                    <Link
+                      href={`/work/${project.id}`}
+                      className="mt-1 block text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      {project.title}
+                    </Link>
+                  </dt>
+                  <dd className="text-4xl font-light tabular-nums text-foreground md:text-5xl">
+                    {metric.value}
+                    {metric.unit && (
+                      <span className="ml-1.5 text-xl font-normal text-muted-foreground">
+                        {metric.unit}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         <section aria-labelledby="covers-title" className="mt-20 md:mt-28">
           <h2 id="covers-title" className="text-3xl font-light">
             {service.coversTitle}
@@ -130,7 +192,35 @@ export function ServicePage({ service }: { service: Service }) {
           <h2 id="proof-title" className="text-3xl font-light">
             Done before
           </h2>
-          <ul className="mt-6 border-t">
+          {diagrams.length > 0 && (
+            <div
+              className={
+                diagrams.length > 1
+                  ? "grid gap-x-10 lg:grid-cols-2"
+                  : "max-w-3xl"
+              }
+            >
+              {diagrams.map((item) => (
+                <div key={item.key} className="min-w-0">
+                  {"latency" in item ? (
+                    <LatencyBars latency={item.latency} />
+                  ) : (
+                    <FigureView figure={item.figure} />
+                  )}
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    From{" "}
+                    <Link
+                      href={`/work/${item.project.id}`}
+                      className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      {item.project.title}
+                    </Link>
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+          <ul className="mt-10 border-t">
             {proof.map((project) => (
               <li key={project.id} className="border-b">
                 <Link
