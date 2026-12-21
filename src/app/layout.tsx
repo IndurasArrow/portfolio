@@ -60,6 +60,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
+  // Bing Webmaster Tools ownership, alongside /BingSiteAuth.xml. The same
+  // account code; keep both, or Bing stops treating the site as verified.
+  verification: { other: { "msvalidate.01": "D26177E9E3178D4A7511298FF60F8049" } },
 };
 
 export const viewport: Viewport = {
