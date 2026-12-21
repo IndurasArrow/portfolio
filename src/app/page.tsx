@@ -4,6 +4,7 @@ import {
   DownloadIcon,
   GitHubLogoIcon,
 } from "@radix-ui/react-icons";
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CopyEmail } from "@/components/copy-email";
 import { CountUp } from "@/components/count-up";
@@ -13,6 +14,7 @@ import { Enquire } from "@/components/enquire";
 import { Education, Experience } from "@/components/experience";
 import { StatGraphicView } from "@/components/figures";
 import { HeroTitle } from "@/components/hero-title";
+import { JsonLd } from "@/components/json-ld";
 import {
   LatelyProvider,
   LatelyRail,
@@ -29,7 +31,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { WorkGrid } from "@/components/work-grid";
 import { domains, method, skills, timeline } from "@/content/profile";
 import { engage, enquiryHref } from "@/content/engage";
+import { hub } from "@/content/services";
 import { about, hero, ledger, site } from "@/content/site";
+import { graph, profilePage } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -139,6 +143,7 @@ export default function Home() {
 
   return (
     <main id="main" className="mt-20 flex w-full flex-col items-center">
+      <JsonLd data={graph(profilePage)} />
       {/* ------------------------------------------------------------ Hero */}
       <LatelyProvider count={hero.rotating.length}>
         <section
@@ -288,6 +293,16 @@ export default function Home() {
       {/* -------------------------------------------------------- Services */}
       <Block id="services" index="01" title="Work with me" intro={engage.intro}>
         <Offers />
+        <p className="reveal mt-7 max-w-lg">
+          Not sure which of these fits?{" "}
+          <Link
+            href={`/services/${hub.id}`}
+            className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            {hub.name}
+          </Link>{" "}
+          covers the whole route, from the first spec to production.
+        </p>
         <h3 className="reveal mt-16 text-3xl font-light">
           {engage.handling.title}
         </h3>

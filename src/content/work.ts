@@ -96,6 +96,11 @@ export type Study = {
 export type Project = {
   id: string;
   title: string;
+  /**
+   * The title a search result shows, where the card's title alone would not
+   * say what the project is.
+   */
+  searchTitle?: string;
   /** One line under the title on the card. */
   summary: string;
   /** First entry is the label shown on the card. */
@@ -127,6 +132,7 @@ export const projects: Project[] = [
   {
     id: "food-delivery",
     title: "Food-delivery platform",
+    searchTitle: "Food-delivery platform takeover: a case study",
     summary: "A pre-launch multi-vendor platform, taken over and carried solo.",
     domains: ["platforms", "agentic"],
     period: "Sep 2026 to present",
@@ -185,6 +191,7 @@ export const projects: Project[] = [
   {
     id: "crm",
     title: "Sales and accounting CRM",
+    searchTitle: "CRM migration to Azure: a case study",
     summary: "A production finance CRM, re-platformed and cut over to Azure.",
     domains: ["platforms", "vision"],
     period: "Jul 2026 to present",
@@ -263,6 +270,7 @@ export const projects: Project[] = [
   {
     id: "speech-translation",
     title: "Live speech translation",
+    searchTitle: "Live Hindi–English speech translation at 0.85 s",
     summary: "Hindi–English, live, between a website visitor and a support agent.",
     domains: ["speech", "platforms", "agentic"],
     period: "Jun to Sep 2026",
@@ -322,6 +330,7 @@ export const projects: Project[] = [
   {
     id: "vision",
     title: "Vision analytics platform",
+    searchTitle: "Camera vision analytics on YOLO and ArcFace",
     summary: "NeuraEagle-i: camera analytics with 20 detection plug-ins.",
     domains: ["vision"],
     period: "2026",
@@ -357,6 +366,7 @@ export const projects: Project[] = [
   {
     id: "education",
     title: "AI education platform",
+    searchTitle: "AI tutoring platform with RAG",
     summary: "An AI tutoring platform; I lead the team building it.",
     domains: ["llm"],
     period: "2026",
@@ -377,6 +387,7 @@ export const projects: Project[] = [
   {
     id: "lc-checker",
     title: "Letter-of-credit checker",
+    searchTitle: "Letter-of-credit checker: an LLM proof of concept",
     summary: "A banking proof of concept, prototyped in about a day.",
     domains: ["llm"],
     period: "2026",
@@ -414,6 +425,7 @@ export const projects: Project[] = [
   {
     id: "ops",
     title: "Internal operations platform",
+    searchTitle: "Code audit and signed sync for internal tools",
     summary: "Signed sync between internal apps, and an audit of a five-app bundle.",
     domains: ["platforms", "llm"],
     period: "Jul to Sep 2026",
@@ -454,6 +466,7 @@ export const projects: Project[] = [
   {
     id: "rag-assistant",
     title: "Product-catalogue RAG assistant",
+    searchTitle: "Product-catalogue RAG assistant on pgvector",
     summary: "Hybrid search with cited, streaming answers. A personal project.",
     domains: ["llm"],
     period: "Jan to Jun 2026",
@@ -492,6 +505,7 @@ export const projects: Project[] = [
   {
     id: "chess",
     title: "Two-agent chess",
+    searchTitle: "Two LLM agents playing chess with AutoGen",
     summary: "Two LLM agents play each other through tool calls.",
     domains: ["agentic"],
     period: "Jan 2026",
@@ -523,6 +537,7 @@ export const projects: Project[] = [
   {
     id: "demos",
     title: "Client demos and proofs of concept",
+    searchTitle: "AI client demos and proofs of concept",
     summary: "Smaller builds from the first half of 2026.",
     domains: ["llm", "image", "speech", "vision"],
     period: "Jan to Jun 2026",

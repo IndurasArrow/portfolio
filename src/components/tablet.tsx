@@ -7,7 +7,13 @@ import type { CSSProperties } from "react";
  * tracks the pointer (see GlowCard), and the tablet reads the same values.
  * The covers are landscape slides, so the device is landscape too.
  */
-export function Tablet({ image }: { image: StaticImageData }) {
+export function Tablet({
+  image,
+  alt = "",
+}: {
+  image: StaticImageData;
+  alt?: string;
+}) {
   return (
     <div className="tablet-scene">
       <div className="tablet">
@@ -24,7 +30,7 @@ export function Tablet({ image }: { image: StaticImageData }) {
           <div className="tablet-screen">
             <Image
               src={image}
-              alt=""
+              alt={alt}
               fill
               placeholder="blur"
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 36vw, 70vw"

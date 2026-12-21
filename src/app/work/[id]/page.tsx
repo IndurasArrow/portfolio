@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/case-study";
+import { JsonLd } from "@/components/json-ld";
 import { site } from "@/content/site";
-import { projects } from "@/content/work";
+import { projects, type Project } from "@/content/work";
+import { breadcrumbs, caseStudy, graph } from "@/lib/schema";
+
+const describe = (project: Project) =>
+  project.lead ?? project.study?.brief ?? project.summary;
 
 /**
  * A case study on a page of its own: the address to send someone, and what
@@ -23,21 +28,22 @@ export async function generateMetadata({
   const { id } = await params;
   const project = projects.find((item) => item.id === id);
   if (!project) return {};
-  const description = project.lead ?? project.study?.brief ?? project.summary;
+  const description = describe(project);
+  const title = project.searchTitle ?? project.title;
   return {
-    title: project.title,
+    title,
     description,
     alternates: { canonical: `/work/${project.id}` },
     openGraph: {
       type: "article",
       url: `/work/${project.id}`,
       siteName: site.name,
-      title: `${project.title} · ${site.name}`,
+      title: `${title} · ${site.name}`,
       description,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} · ${site.name}`,
+      title: `${title} · ${site.name}`,
       description,
     },
   };
@@ -49,6 +55,21 @@ export default async function Page({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  if (!projects.some((project) => project.id === id)) notFound();
-  return <CaseStudy id={id} />;
+  const project = projects.find((item) => item.id === id);
+  if (!project) notFound();
+  return (
+    <>
+      <JsonLd
+        data={graph(
+          caseStudy(project, describe(project)),
+          breadcrumbs([
+            { name: site.name, path: "/" },
+            { name: "Work", path: "/#work" },
+            { name: project.title, path: `/work/${project.id}` },
+          ]),
+        )}
+      />
+      <CaseStudy id={id} />
+    </>
+  );
 }
