@@ -124,6 +124,116 @@ export async function renderSocialImage(size: { width: number; height: number })
   );
 }
 
+/**
+ * The preview image for a page other than the home page: a case study or a
+ * service. The same frame, with the page's own title in place of the
+ * headline.
+ */
+export async function renderPageImage(
+  size: { width: number; height: number },
+  page: { kicker: string; title: string; note?: string },
+) {
+  const [light, regular, medium] = await Promise.all([
+    font(300),
+    font(400),
+    font(500),
+  ]);
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "36px 56px 52px",
+          background: colors.bg,
+          color: colors.fg,
+          fontFamily: "Inter",
+        }}
+      >
+        {dots.map(([x, y, r]) => (
+          <div
+            key={`${x}-${y}`}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y,
+              width: r * 2,
+              height: r * 2,
+              borderRadius: r,
+              background: colors.fg,
+              opacity: 0.3,
+            }}
+          />
+        ))}
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            height: 64,
+            padding: "0 28px",
+            border: `1px solid ${colors.border}`,
+            borderRadius: 16,
+            fontSize: 20,
+          }}
+        >
+          <div style={{ display: "flex" }}>{site.name}</div>
+          <div style={{ display: "flex", color: colors.muted }}>
+            {hero.headline.join(" ")}
+          </div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontSize: 24, color: colors.muted }}>
+            {page.kicker}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              maxWidth: 1040,
+              marginTop: 18,
+              fontSize: page.title.length > 28 ? 76 : 96,
+              fontWeight: 300,
+              lineHeight: 1.04,
+              letterSpacing: -2.5,
+            }}
+          >
+            {page.title}
+          </div>
+          {page.note && (
+            <div
+              style={{
+                display: "flex",
+                maxWidth: 860,
+                marginTop: 26,
+                fontSize: 24,
+                lineHeight: 1.4,
+                color: colors.muted,
+              }}
+            >
+              {page.note}
+            </div>
+          )}
+        </div>
+      </div>
+    ),
+    {
+      ...size,
+      fonts: [
+        { name: "Inter", data: light, weight: 300, style: "normal" },
+        { name: "Inter", data: regular, weight: 400, style: "normal" },
+        { name: "Inter", data: medium, weight: 500, style: "normal" },
+      ],
+    },
+  );
+}
+
 /** The "DM" monogram, used for the favicon and the Apple touch icon. */
 export async function renderMark(px: number, rounded: boolean) {
   const medium = await font(500);

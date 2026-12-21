@@ -3,6 +3,7 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { domains } from "@/content/profile";
+import { services } from "@/content/services";
 import { projects } from "@/content/work";
 import { cn } from "@/lib/utils";
 import { Detail, Study } from "./viewer";
@@ -21,6 +22,7 @@ export function CaseStudy({ id }: { id: string }) {
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const width = project.study ? "max-w-7xl" : "max-w-3xl";
+  const related = services.filter((service) => service.proof.includes(id));
 
   return (
     <main id="main" className="mt-24 flex w-full flex-col items-center pb-16">
@@ -56,6 +58,29 @@ export function CaseStudy({ id }: { id: string }) {
       <div className="mt-6 w-full">
         {project.study ? <Study project={project} /> : <Detail project={project} />}
       </div>
+
+      {related.length > 0 && (
+        <nav
+          aria-label="Related services"
+          className={cn("mb-10 w-full px-4", width)}
+        >
+          <p className="text-xs text-muted-foreground">
+            The kind of project this was
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-x-6">
+            {related.map((service) => (
+              <li key={service.id}>
+                <Link
+                  href={`/services/${service.id}`}
+                  className="tap inline-flex items-center py-2 text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  {service.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <nav
         aria-label="More work"

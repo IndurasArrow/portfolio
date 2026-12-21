@@ -8,12 +8,12 @@
  * The address used for canonical links, the sitemap and social preview
  * images. It has to be one that resolves, or link previews come up empty.
  *
- * The custom domain (www.divyanshmaewal.com) is down for now, so this falls
- * back to the Vercel address. When the domain is back, set
- * NEXT_PUBLIC_SITE_URL=https://www.divyanshmaewal.com in the Vercel project
- * settings and redeploy; nothing here needs to change.
+ * This is the custom domain. Search engines are told that every page lives
+ * here, so the Vercel address (portfolio-five-mauve-38.vercel.app) should
+ * redirect to it: Vercel, Settings, Domains. NEXT_PUBLIC_SITE_URL overrides
+ * it, for a preview or if the domain ever changes.
  */
-const fallbackUrl = "https://portfolio-five-mauve-38.vercel.app";
+const fallbackUrl = "https://www.divyanshmaewal.com";
 
 export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? fallbackUrl,
@@ -33,9 +33,9 @@ export const site = {
   github: "https://github.com/IndurasArrow",
   /** The PDF in /public. Replace the file to update the CV; keep the name. */
   cv: "/Divyansh_Maewal_CV.pdf",
-  title: "Divyansh Maewal · AI engineer for freelance and consulting projects",
+  title: "Divyansh Maewal · Freelance AI and custom software engineer",
   description:
-    "Forward-deployed AI engineer, open to freelance and consulting projects: LLM and agentic AI features, speech and vision AI, cloud cut-overs, and the apps and backends around them, taken from handover to production.",
+    "Freelance engineer in New Delhi for custom software and AI projects: web and mobile apps, LLM and agent features, MVPs, takeovers and cloud migrations.",
   focus: [
     "Forward-deployed engineering",
     "Agentic AI",

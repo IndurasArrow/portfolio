@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Backdrop from "@/components/backdrop";
+import { JsonLd } from "@/components/json-ld";
 import Navbar from "@/components/navbar";
 import SmoothScroll from "@/components/smooth-scroll";
 import Swarm from "@/components/swarm";
 import ThemeProvider from "@/components/theme-provider";
 import { ViewerProvider } from "@/components/viewer";
 import { site } from "@/content/site";
+import { graph, person, website } from "@/lib/schema";
 import "./globals.css";
 
 const inter = Inter({
@@ -30,6 +32,8 @@ export const metadata: Metadata = {
     site.role,
     "Forward-deployed engineer",
     "AI deployment engineer",
+    "Custom software development",
+    "Freelance software engineer",
     "Agentic AI",
     "LLM applications",
     "RAG",
@@ -67,29 +71,6 @@ export const viewport: Viewport = {
   ],
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.url,
-  email: `mailto:${site.email}`,
-  jobTitle: site.role,
-  description: site.description,
-  worksFor: { "@type": "Organization", name: site.employer },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "New Delhi",
-    addressRegion: "Delhi",
-    addressCountry: "IN",
-  },
-  alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "MIT Pune" },
-    { "@type": "CollegeOrUniversity", name: "IIT Guwahati" },
-  ],
-  knowsAbout: site.focus,
-  sameAs: [site.linkedin, site.github],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -102,12 +83,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={graph(person, website)} />
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider

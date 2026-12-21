@@ -7,9 +7,9 @@ import { domains } from "@/content/profile";
 import { projects, type DomainId } from "@/content/work";
 import { cn } from "@/lib/utils";
 import { GlowCard } from "./glow-card";
+import { ProjectLink } from "./project-link";
 import { ProjectVisual } from "./project-visual";
 import { Tablet } from "./tablet";
-import { useOpenProject } from "./viewer";
 
 type Filter = DomainId | "all";
 
@@ -28,7 +28,6 @@ const titleOf = (id: DomainId) =>
   domains.find((domain) => domain.id === id)?.title ?? id;
 
 export function WorkGrid() {
-  const open = useOpenProject();
   const [filter, setFilter] = useState<Filter>("all");
   const list =
     filter === "all"
@@ -84,9 +83,8 @@ export function WorkGrid() {
                   wide && "lg:grid lg:grid-cols-2 lg:items-center lg:gap-10",
                 )}
               >
-                <button
-                  type="button"
-                  onClick={() => open(project.id)}
+                <ProjectLink
+                  id={project.id}
                   className="absolute inset-0 z-10 rounded-xl"
                   aria-label={`Open ${project.title}`}
                 />
@@ -96,7 +94,10 @@ export function WorkGrid() {
                     className="relative aspect-video w-full overflow-hidden rounded-xl"
                   >
                     {project.image ? (
-                      <Tablet image={project.image} />
+                      <Tablet
+                        image={project.image}
+                        alt={`${project.title}: cover of the design study`}
+                      />
                     ) : (
                       project.visual && (
                         <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
