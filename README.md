@@ -1,7 +1,7 @@
 # Divyansh Maewal · portfolio
 
 Personal site of Divyansh Maewal, Lead AI Deployment Engineer.
-Live at <https://portfolio-five-mauve-38.vercel.app>.
+Live at <https://www.divyanshmaewal.com>.
 
 The second version of the site. It keeps the first version's look (a
 particle field, the floating card navbar, the very large light type, the
@@ -28,8 +28,12 @@ engineering work.
   - It watches its own frame time and steps quality down if a device cannot
     keep up: resolution, then bloom, then particle count.
   - It stops drawing behind the project viewer and when its stage is far off
-    screen. With reduced motion, forms change without flight. With no usable
-    GPU the page reads the same, with the figures as text.
+    screen. With reduced motion, forms change without flight, and with
+    reduced motion or animations paused it stops drawing altogether a few
+    seconds after the page settles. With no usable GPU the page reads the
+    same, with the figures as text.
+  - It is only downloaded where there is a stage to draw on: a service or
+    case-study page on a phone, where the stage is hidden, never loads it.
   - Forms live in `src/lib/shapes.ts`, the engine in `src/lib/swarm.ts`.
 - **Scrolling**: smooth and inertial, through Lenis. Off for visitors who
   prefer reduced motion; touch screens keep native scrolling.
@@ -76,6 +80,15 @@ engineering work.
   workstreams, each opening its case study. Education is a card per course
   with its headline figure.
 - **Contact**.
+- **Service pages**: one page per service at `/services/<id>`, from
+  `src/content/services.ts`: what it covers, how it runs, the case studies
+  that show it done, and questions with answers.
+- **Footer**: on every page, the services, the work, the contact links and
+  the month the content last changed.
+- **For search engines and AI assistants**: a sitemap, structured data on
+  every page (`src/lib/schema.ts`), and the site as plain text at
+  `/llms.txt` (an index) and `/llms-full.txt` (everything). `/work` and
+  `/services` lead to those sections of the home page.
 
 ## Accessibility
 
@@ -126,9 +139,14 @@ All copy lives in `src/content/`. The components only lay it out.
 
 | File | Holds |
 | --- | --- |
-| `src/content/site.ts` | Name, role, links, hero copy, headline figures, nav, the About paragraph |
+| `src/content/site.ts` | Name, role, links, hero copy, headline figures, nav, the About paragraph, and `modified`, the day the content last changed |
+| `src/content/services.ts` | The service pages |
 | `src/content/work.ts` | Every card in the Work grid, and what the viewer shows for it |
 | `src/content/profile.ts` | Domains, workflow steps, experience, skills, education |
+
+When the content changes, set `modified` in `site.ts` to that day. It is the
+date search engines are given, the "Updated" line in the footer and where the
+"now" line sits on the timeline.
 
 To add a project, append an object to `projects` in `work.ts`. Give it a
 `visual` (one of the line-art animations in
@@ -164,11 +182,14 @@ More shadcn/ui components can be added with `npx shadcn@latest add <name>`;
 
 Deployed on Vercel from `main`; every push builds and goes live.
 
-Canonical links, the sitemap and the social preview image use
-`https://portfolio-five-mauve-38.vercel.app` unless `NEXT_PUBLIC_SITE_URL` is
-set. Once the custom domain is serving again, set
-`NEXT_PUBLIC_SITE_URL=https://www.divyanshmaewal.com` in the Vercel project's
-environment variables and redeploy.
+Canonical links, the sitemap and the social preview images use
+`https://www.divyanshmaewal.com` (`site.url` in `src/content/site.ts`);
+`NEXT_PUBLIC_SITE_URL` overrides it. The address Vercel first gave the
+project, `portfolio-five-mauve-38.vercel.app`, redirects to the domain
+(`next.config.ts`).
+
+`public/` holds the files that prove ownership of the site to Google and Bing
+and the IndexNow key. Do not remove them.
 
 ## Licences
 

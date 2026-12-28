@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 
 /**
  * The headline. Each line slides up on load; on a device with a mouse the
  * letters thicken as the pointer comes near, using Inter's weight axis.
+ *
+ * The heading is in the page twice: once whole, for a screen reader (which
+ * would otherwise spell the letters out), and once letter by letter, to be
+ * seen. A search engine reads both. So the second is kept out of the line it
+ * quotes under a result (`data-nosnippet`), and a space sets each part off
+ * from the last, or the quoted text runs together as "EngineerForward".
  */
 export function HeroTitle({
   id,
@@ -81,26 +87,29 @@ export function HeroTitle({
         {prefix} {lines.join(" ")}
       </span>
       {lines.map((line, i) => (
-        <span key={line} className="hero-line" aria-hidden="true">
-          <span style={{ "--d": `${i * 120}ms` } as CSSProperties}>
-            {line.split(" ").map((word, w) => (
-              <span key={w}>
-                {w > 0 && " "}
-                <span className="whitespace-nowrap">
-                  {[...word].map((letter, l) => (
-                    <span
-                      key={l}
-                      data-letter
-                      className="transition-[font-weight] duration-200 ease-out"
-                    >
-                      {letter}
-                    </span>
-                  ))}
+        <Fragment key={line}>
+          {" "}
+          <span className="hero-line" aria-hidden="true" data-nosnippet="">
+            <span style={{ "--d": `${i * 120}ms` } as CSSProperties}>
+              {line.split(" ").map((word, w) => (
+                <span key={w}>
+                  {w > 0 && " "}
+                  <span className="whitespace-nowrap">
+                    {[...word].map((letter, l) => (
+                      <span
+                        key={l}
+                        data-letter
+                        className="transition-[font-weight] duration-200 ease-out"
+                      >
+                        {letter}
+                      </span>
+                    ))}
+                  </span>
                 </span>
-              </span>
-            ))}
+              ))}
+            </span>
           </span>
-        </span>
+        </Fragment>
       ))}
     </h1>
   );

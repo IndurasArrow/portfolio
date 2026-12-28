@@ -91,7 +91,8 @@ export type SwarmOptions = {
   font: string;
   /** Skip WebGPU even where it is available. For testing the fallback. */
   forceWebGL?: boolean;
-  onReadout: (readout: Readout) => void;
+  /** Called with `null` while the page has no stage to draw on. */
+  onReadout: (readout: Readout | null) => void;
 };
 
 /** How stiffly a particle is pulled to its place; higher settles sooner. */
@@ -105,6 +106,8 @@ const CAMERA_Z = 10;
 const FOV = 35;
 /** A frame slower than this, sustained, costs a quality step. */
 const SLOW_FRAME = 1 / 45;
+/** With motion off, how long after the last change every easing has run out. */
+const SETTLE_MS = 4000;
 
 /** Reads a theme token written as an OKLCH triplet, "L C H", into a colour. */
 function token(name: string, into: Color) {
@@ -362,6 +365,11 @@ export async function createSwarm(
   const pixelRatio = () =>
     Math.min(window.devicePixelRatio || 1, tier >= 4 ? 1 : tier >= 1 ? 1.25 : 2);
 
+  // When what is drawn last changed: the theme, the motion setting, the size
+  // of the canvas, or the stage and where it sits. With motion off, drawing
+  // stops a few seconds after this (see the end of `frame`).
+  let changedAt = performance.now();
+
   let width = 1;
   let height = 1;
   const resize = () => {
@@ -371,11 +379,18 @@ export async function createSwarm(
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    changedAt = performance.now();
   };
 
   let label = "";
+  // True while no stage on the page has a size, so there is nothing to draw.
+  let vacant = false;
   const report = () =>
-    onReadout({ count: drawn(), label, backend: webgpu ? "WebGPU" : "WebGL 2" });
+    onReadout(
+      vacant
+        ? null
+        : { count: drawn(), label, backend: webgpu ? "WebGPU" : "WebGL 2" },
+    );
 
   /** Applies the theme, the motion setting and the current quality tier. */
   const apply = () => {
@@ -407,6 +422,12 @@ export async function createSwarm(
   });
   const sizeWatch = new ResizeObserver(resize);
   sizeWatch.observe(canvas);
+  // A tab brought back to the front is drawn afresh: the browser may have
+  // let go of what the canvas held while it was away.
+  const onShown = () => {
+    changedAt = performance.now();
+  };
+  document.addEventListener("visibilitychange", onShown);
 
   /** A point on the page, as a position on the plane the forms sit on. */
   const toWorld = (clientX: number, clientY: number): [number, number] => {
@@ -495,6 +516,7 @@ export async function createSwarm(
     current = name;
     shape = next;
     morphedAt = performance.now();
+    changedAt = morphedAt;
   };
 
   /* -------------------------------------------------------------- Pointer */
@@ -540,6 +562,23 @@ export async function createSwarm(
   let slowFor = 0;
   let steadySince = last;
   let destroyed = false;
+  // Since when no stage has had a size, or null while one has.
+  let emptySince: number | null = null;
+  // Where the form was last asked to sit, to tell when that changes.
+  let seenX = 0;
+  let seenY = 0;
+  let seenScale = 0;
+  // Whether the last frame drawn may have put anything on the canvas.
+  let inked = false;
+
+  /** Leaves the canvas empty, once, when there is nothing to draw. */
+  const blank = () => {
+    if (!inked) return;
+    inked = false;
+    uOpacity.value = 0;
+    if (dark) pipeline.render();
+    else renderer.render(scene, camera);
+  };
 
   const frame = (now: number) => {
     if (destroyed) return;
@@ -555,7 +594,8 @@ export async function createSwarm(
 
     // Watch the frame time and give up quality if it stays slow. Long gaps
     // (a background tab, a debugger) are not the device being slow; a frame
-    // of a tenth of a second is.
+    // of a tenth of a second is. Only frames that drew count: wherever a
+    // frame ends without drawing, `steadySince` is moved up to it.
     if (elapsed < 0.25) {
       frameTime += (elapsed - frameTime) * 0.08;
       slowFor = frameTime > SLOW_FRAME ? slowFor + elapsed : 0;
@@ -565,7 +605,12 @@ export async function createSwarm(
         steadySince = now;
         frameTime = 1 / 60;
         document.documentElement.dataset.sceneTier = String(tier);
+        // The new tier has to be drawn, but it is not a change to wait out:
+        // with motion off, a slow device would otherwise go on drawing
+        // through every step down, one step restarting the wait for the next.
+        const before = changedAt;
         apply();
+        changedAt = Math.max(before, now - SETTLE_MS + 300);
       }
     } else {
       steadySince = now;
@@ -581,8 +626,10 @@ export async function createSwarm(
       (Math.max(-1, Math.min(1, scrolled / 6)) - heading) *
       (1 - Math.exp(-dt * 8));
 
-    // The list of stages changes rarely; look again about once a second.
-    if (frames++ % 60 === 0) {
+    // The list of stages changes rarely; look again about once a second, or
+    // several times a second while there is none to draw on (a change of
+    // page swaps them all).
+    if (frames++ % (emptySince === null ? 60 : 6) === 0) {
       stages = [...document.querySelectorAll<HTMLElement>("[data-shape]")];
     }
 
@@ -607,7 +654,27 @@ export async function createSwarm(
         bestDistance = distance;
       }
     }
-    if (!best || !bestRect) return;
+    if (!best || !bestRect) {
+      // Nothing to draw on. A change of page gets a moment to bring its own
+      // stage; past that the canvas is left empty, instead of holding the
+      // last frame over a page it does not belong to.
+      emptySince ??= now;
+      steadySince = now;
+      if (now - emptySince > 250) {
+        blank();
+        if (!vacant) {
+          vacant = true;
+          label = "";
+          report();
+        }
+      }
+      return;
+    }
+    emptySince = null;
+    if (vacant) {
+      vacant = false;
+      report();
+    }
 
     const name = best.dataset.shape ?? "cloud";
     const half = shapeFor(name).wide
@@ -617,6 +684,12 @@ export async function createSwarm(
     const [x, y] = toWorld(bestRect.left + bestRect.width / 2, centre);
     const perPixel = (2 * halfHeight) / height;
     const scale = half * perPixel;
+    if (x !== seenX || y !== seenY || scale !== seenScale) {
+      seenX = x;
+      seenY = y;
+      seenScale = scale;
+      changedAt = now;
+    }
 
     // Forms tip back as they come up from below and forward as they leave
     // over the top, as if the page were the face of a drum.
@@ -640,11 +713,16 @@ export async function createSwarm(
     tiltCatchUp *= Math.exp(-dt * 6);
     if (!shape) return;
 
-    // Far off screen and settled, there is nothing to simulate or draw: the
-    // last frame drawn was already empty.
+    // Far off screen and settled, there is nothing to simulate or draw. The
+    // canvas is emptied first: after a jump down the page the last frame
+    // drawn still has the form where the visitor left it.
     const away =
       bestRect.bottom < -height * 1.2 || bestRect.top > height * 2.2;
-    if (away && now - morphedAt > 1500) return;
+    if (away && now - morphedAt > 1500) {
+      blank();
+      steadySince = now;
+      return;
+    }
 
     // Locked to its stage, so a form scrolls with the page it belongs to.
     const follow = placed ? 1 - Math.exp(-dt * 20) : 1;
@@ -709,12 +787,21 @@ export async function createSwarm(
     uPointer.value.y = py;
     uPointer.value.z += ((live ? 1 : 0) - uPointer.value.z) * ease;
 
+    // With nothing moving by itself (reduced motion, or animations paused)
+    // the picture stops changing a few seconds after the page does. From
+    // then on drawing it again would only repeat the frame that is showing.
+    if (still && inked && now - changedAt > SETTLE_MS) {
+      steadySince = now;
+      return;
+    }
+
     renderer.compute(simulate);
     // The restatement for a change of stage applies to exactly one step.
     uRebase.value.set(0, 0, 0, 1);
 
     if (dark) pipeline.render();
     else renderer.render(scene, camera);
+    inked = true;
   };
   renderer.setAnimationLoop(frame);
 
@@ -725,6 +812,7 @@ export async function createSwarm(
       cancelIdly(idle);
       themeWatch.disconnect();
       sizeWatch.disconnect();
+      document.removeEventListener("visibilitychange", onShown);
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("pointerdown", onPress);
       delete document.documentElement.dataset.sceneTier;

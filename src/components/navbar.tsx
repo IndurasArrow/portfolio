@@ -16,8 +16,9 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -29,10 +30,25 @@ const useIsoLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function Navbar() {
-  const { setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
+  const pathname = usePathname();
   // Section links are in-page on the home page and lead back to it elsewhere.
-  const home = usePathname() === "/" ? "" : "/";
-  const [active, setActive] = useState<string | null>(null);
+  const home = pathname === "/" ? "" : "/";
+  // The section under the navbar, with the page it was seen on: a section of
+  // the page before says nothing about this one.
+  const [seen, setSeen] = useState<{ path: string; id: string | null }>({
+    path: "",
+    id: null,
+  });
+  // A service or a case study has a page of its own; there, the section it
+  // is listed under on the home page is the one marked.
+  const active = pathname.startsWith("/services/")
+    ? "services"
+    : pathname.startsWith("/work/")
+      ? "work"
+      : seen.path === pathname
+        ? seen.id
+        : null;
   const [pill, setPill] = useState<{ left: number; width: number } | null>(
     null,
   );
@@ -46,12 +62,15 @@ export default function Navbar() {
   // Pick up "Pause animations" from an earlier visit.
   useEffect(() => motion.restore(), []);
 
-  // Which section is under the navbar right now.
+  // Which section is under the navbar right now. The sections are looked up
+  // again on every page: coming back to the home page from another one, they
+  // are new elements, and an observer of the old ones would see nothing.
   useEffect(() => {
     const ids = nav.map((item) => item.id);
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
     const visible = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -59,13 +78,16 @@ export default function Navbar() {
           if (entry.isIntersecting) visible.add(entry.target.id);
           else visible.delete(entry.target.id);
         }
-        setActive([...ids].reverse().find((id) => visible.has(id)) ?? null);
+        setSeen({
+          path: pathname,
+          id: [...ids].reverse().find((id) => visible.has(id)) ?? null,
+        });
       },
       { rootMargin: "-25% 0px -70% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   // Slide the highlight under the active link.
   useIsoLayoutEffect(() => {
@@ -86,7 +108,7 @@ export default function Navbar() {
 
   return (
     <header className="navbar fixed top-4 z-50 flex w-full justify-center">
-      <Card className="relative z-20 flex max-h-12 w-11/12 max-w-[83rem] sm:w-[calc(91.666667%+3rem)] items-center justify-between bg-card/70 px-3 py-6 shadow-none backdrop-blur-xl backdrop-saturate-150 sm:pl-6 sm:pr-4">
+      <Card className="navbar-bar relative z-20 flex max-h-12 w-11/12 max-w-[83rem] sm:w-[calc(91.666667%+3rem)] items-center justify-between bg-card/70 px-3 py-6 shadow-none backdrop-blur-xl backdrop-saturate-150 sm:pl-6 sm:pr-4">
         {/* The words on screen are part of the link's name, so it can be
             asked for by voice as it reads. */}
         <a
@@ -162,21 +184,25 @@ export default function Navbar() {
               <DropdownMenuLabel className="font-normal text-muted-foreground">
                 Theme
               </DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => setTheme("light")}>
-                Light
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setTheme("dark")}>
-                Dark
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setTheme("system")}>
-                System
-              </DropdownMenuItem>
+              {/* One of three, so the one in use is marked. */}
+              <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+                <DropdownMenuRadioItem value="light" className="tap">
+                  Light
+                </DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="dark" className="tap">
+                  Dark
+                </DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="system" className="tap">
+                  System
+                </DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
               <DropdownMenuSeparator />
               {/* Stops everything that moves by itself: the particle swarm,
                   the cycling phrase, the marquees and the looping diagrams. */}
               <DropdownMenuCheckboxItem
                 checked={paused}
                 onCheckedChange={(checked) => motion.set(checked === true)}
+                className="tap"
               >
                 Pause animations
               </DropdownMenuCheckboxItem>

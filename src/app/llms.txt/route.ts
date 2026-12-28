@@ -35,6 +35,7 @@ export function GET() {
     "",
     "## Links",
     "",
+    `- [The whole site as one text file](${site.url}/llms-full.txt)`,
     `- [LinkedIn](${site.linkedin})`,
     `- [GitHub](${site.github})`,
     `- [CV (PDF)](${site.url}${site.cv})`,

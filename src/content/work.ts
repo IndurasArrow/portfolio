@@ -103,6 +103,12 @@ export type Project = {
   searchTitle?: string;
   /** One line under the title on the card. */
   summary: string;
+  /**
+   * What a search result or a link preview says under the title: 155
+   * characters at most, and only what the case study itself says. Where
+   * there is none the lead is used, which suits a lead of about that length.
+   */
+  description?: string;
   /** First entry is the label shown on the card. */
   domains: DomainId[];
   period: string;
@@ -134,6 +140,8 @@ export const projects: Project[] = [
     title: "Food-delivery platform",
     searchTitle: "Food-delivery platform takeover: a case study",
     summary: "A pre-launch multi-vendor platform, taken over and carried solo.",
+    description:
+      "A pre-launch food-delivery platform, taken over and carried by one engineer: 438 pull requests merged in ten weeks and 8,200+ backend test cases.",
     domains: ["platforms", "agentic"],
     period: "Sep 2026 to present",
     highlight: "438 pull requests in ten weeks",
@@ -272,6 +280,8 @@ export const projects: Project[] = [
     title: "Live speech translation",
     searchTitle: "Live Hindi–English speech translation at 0.85 s",
     summary: "Hindi–English, live, between a website visitor and a support agent.",
+    description:
+      "Live Hindi–English speech translation for customer support, cut from a 5–6 second lag to a 0.85 s median by rebuilding the speech pipeline.",
     domains: ["speech", "platforms", "agentic"],
     period: "Jun to Sep 2026",
     highlight: "5–6 s down to 0.85 s",
@@ -332,6 +342,8 @@ export const projects: Project[] = [
     title: "Vision analytics platform",
     searchTitle: "Camera vision analytics on YOLO and ArcFace",
     summary: "NeuraEagle-i: camera analytics with 20 detection plug-ins.",
+    description:
+      "A camera analytics platform I co-developed: 20 YOLO detection plug-ins over live RTSP feeds, and ArcFace face recognition for attendance and door access.",
     domains: ["vision"],
     period: "2026",
     highlight: "20 detection plug-ins",
@@ -368,6 +380,8 @@ export const projects: Project[] = [
     title: "AI education platform",
     searchTitle: "AI tutoring platform with RAG",
     summary: "An AI tutoring platform; I lead the team building it.",
+    description:
+      "An AI tutoring platform built by a team I lead: retrieval-augmented Q&A over books, websites and video, AI mock tests and career and scholarship matching.",
     domains: ["llm"],
     period: "2026",
     highlight: "Tech lead",
@@ -389,6 +403,8 @@ export const projects: Project[] = [
     title: "Letter-of-credit checker",
     searchTitle: "Letter-of-credit checker: an LLM proof of concept",
     summary: "A banking proof of concept, prototyped in about a day.",
+    description:
+      "A letter-of-credit checker prototyped in about a day: an LLM extracts the fields against a strict JSON schema, and UCP 600 rules flag the discrepancies.",
     domains: ["llm"],
     period: "2026",
     highlight: "Built in about a day",
@@ -427,6 +443,8 @@ export const projects: Project[] = [
     title: "Internal operations platform",
     searchTitle: "Code audit and signed sync for internal tools",
     summary: "Signed sync between internal apps, and an audit of a five-app bundle.",
+    description:
+      "HMAC-signed sync between three internal apps, and a code audit of a five-app bundle that confirmed about 150 issues, 18 of them critical.",
     domains: ["platforms", "llm"],
     period: "Jul to Sep 2026",
     highlight: "About 150 issues found, 18 critical",
@@ -539,6 +557,8 @@ export const projects: Project[] = [
     title: "Client demos and proofs of concept",
     searchTitle: "AI client demos and proofs of concept",
     summary: "Smaller builds from the first half of 2026.",
+    description:
+      "Smaller AI builds from early 2026: document Q&A on LangChain and ChromaDB, marksheet verification, a Gemini-plus-FLUX.1 image pipeline and a voice agent.",
     domains: ["llm", "image", "speech", "vision"],
     period: "Jan to Jun 2026",
     visual: "grid",
@@ -574,7 +594,10 @@ export const projects: Project[] = [
   {
     id: "plant-care",
     title: "Plant Care",
+    searchTitle: "Plant Care: a plant-watering app design study",
     summary: "Product design: a remote plant-watering app.",
+    description:
+      "Product-design study: a mobile app that waters your plants while you are away, taken from the problem and the research through to the screens.",
     domains: ["design"],
     period: "Design study",
     image: plantCare,
@@ -599,7 +622,10 @@ export const projects: Project[] = [
   {
     id: "health-care",
     title: "Health Care",
+    searchTitle: "Health Care: a hospital dashboard design study",
     summary: "Product design: a hospital admin dashboard.",
+    description:
+      "Product-design study: a web dashboard for hospital administrators, with the day's appointments, new patients, operations and earnings at a glance.",
     domains: ["design"],
     period: "Design study",
     image: healthCare,
@@ -622,7 +648,10 @@ export const projects: Project[] = [
   {
     id: "pillo",
     title: "Pillo",
+    searchTitle: "Pillo: a medication-reminder app design study",
     summary: "Product design: a medication reminder app.",
+    description:
+      "Product-design study: a medication-reminder app with a plan for each medicine, a reminder at the right time and a daily review of what was taken.",
     domains: ["design"],
     period: "Design study",
     image: pillo,

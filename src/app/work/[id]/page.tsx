@@ -7,7 +7,10 @@ import { projects, type Project } from "@/content/work";
 import { breadcrumbs, caseStudy, graph } from "@/lib/schema";
 
 const describe = (project: Project) =>
-  project.lead ?? project.study?.brief ?? project.summary;
+  project.description ??
+  project.lead ??
+  project.study?.brief ??
+  project.summary;
 
 /**
  * A case study on a page of its own: the address to send someone, and what
