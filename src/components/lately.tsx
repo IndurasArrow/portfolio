@@ -139,9 +139,12 @@ export function LatelyStage({
       data-label={item ? `Lately: ${item.label}` : undefined}
       className={className}
     >
+      {/* The note is drawn by CSS from the attribute. As text it would be
+          read as part of what the page says by anything that takes the
+          page's words without running it: a search engine, an AI assistant. */}
       <span className="swarm-seed">
         <span className="swarm-seed-dot" />
-        <span className="swarm-seed-text">Starting the swarm</span>
+        <span className="swarm-seed-text" data-text="Starting the swarm" />
       </span>
     </div>
   );

@@ -24,6 +24,7 @@ import {
 import { LocalTime } from "@/components/local-time";
 import { Offers } from "@/components/offers";
 import { Pipeline } from "@/components/pipeline";
+import { ProjectLink } from "@/components/project-link";
 import { Timeline } from "@/components/timeline";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ import { domains, method, skills, timeline } from "@/content/profile";
 import { engage, enquiryHref } from "@/content/engage";
 import { hub } from "@/content/services";
 import { about, hero, ledger, site } from "@/content/site";
+import { projects } from "@/content/work";
 import { graph, profilePage } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
@@ -248,6 +250,7 @@ export default function Home() {
         <dl className="w-11/12 max-w-7xl py-6 md:py-10">
           {ledger.map((metric, i) => {
             const figure = `${metric.value}${metric.unit ?? ""}`;
+            const source = projects.find((item) => item.id === metric.project);
             return (
               <div
                 key={metric.label}
@@ -283,6 +286,18 @@ export default function Home() {
                   <p className="mt-4 max-w-[19rem] text-xs text-muted-foreground">
                     {metric.detail}
                   </p>
+                  {/* Where the figure comes from: its case study. */}
+                  {source && (
+                    <ProjectLink
+                      id={source.id}
+                      className="tap group/more mt-2 inline-flex items-center gap-2 text-xs text-foreground"
+                    >
+                      <span className="underline decoration-foreground/30 underline-offset-4 transition-colors group-hover/more:decoration-foreground">
+                        {source.title}
+                      </span>
+                      <ArrowRightIcon className="shrink-0 opacity-60 transition-transform duration-300 group-hover/more:translate-x-0.5" />
+                    </ProjectLink>
+                  )}
                 </dd>
               </div>
             );
@@ -383,8 +398,16 @@ export default function Home() {
               </TabsTrigger>
             ))}
           </TabsList>
+          {/* Every group is in the page, with only the selected one shown,
+              so the whole list is there for anything that reads the page
+              without running it. */}
           {skills.map((skill) => (
-            <TabsContent key={skill.group} value={skill.group} className="mt-5">
+            <TabsContent
+              key={skill.group}
+              value={skill.group}
+              forceMount
+              className="mt-5 data-[state=inactive]:hidden"
+            >
               <ul className="fade-up flex flex-wrap gap-2">
                 {skill.items.map((item) => (
                   <li key={item}>
@@ -554,61 +577,6 @@ export default function Home() {
           </div>
         </dl>
       </Block>
-
-      <footer className="flex w-11/12 max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-4 text-xs text-muted-foreground">
-        <p>
-          © {new Date().getFullYear()} {site.name}
-        </p>
-        <nav aria-label="Contact and links">
-          <ul className="flex flex-wrap items-center gap-x-6">
-            <li>
-              <a
-                href={enquiryHref(site.email)}
-                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
-              >
-                Email
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noreferrer me"
-                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
-              >
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.github}
-                target="_blank"
-                rel="noreferrer me"
-                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
-              >
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
-                href={site.cv}
-                download
-                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
-              >
-                CV
-              </a>
-            </li>
-            <li>
-              <a
-                href="#top"
-                className="tap inline-flex items-center justify-center px-1 py-2 transition-colors hover:text-foreground"
-              >
-                Back to top
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </footer>
     </main>
   );
 }

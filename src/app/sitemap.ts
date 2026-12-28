@@ -5,10 +5,10 @@ import { projects } from "@/content/work";
 
 /**
  * When the content last changed. Search engines only trust this date if it
- * moves when the pages do, so change it by hand with the content, not on
- * every build.
+ * moves when the pages do, so it is `site.modified`, which is set by hand
+ * with the content and not on every build.
  */
-const lastModified = "2026-12-21";
+const lastModified = site.modified;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
         destination: `${home}/:path*`,
         permanent: true,
       },
+      // Every case study and service has a page; the lists of them are
+      // sections of the home page. An address trimmed back to /work or
+      // /services lands on the list, not on "page not found".
+      { source: "/work", destination: "/#work", permanent: false },
+      { source: "/services", destination: "/#services", permanent: false },
     ];
   },
   async headers() {

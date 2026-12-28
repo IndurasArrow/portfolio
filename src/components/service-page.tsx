@@ -70,10 +70,12 @@ export function ServicePage({ service }: { service: Service }) {
                 {site.name}
               </Link>
             </li>
-            <li aria-hidden="true" className="opacity-40">
-              /
-            </li>
-            <li>
+            {/* Each separator is part of the step after it, so a line that
+                wraps never ends in one. */}
+            <li className="flex items-baseline gap-x-2">
+              <span aria-hidden="true" className="opacity-40">
+                /
+              </span>
               <Link
                 href="/#services"
                 className="tap inline-flex items-center py-2 transition-colors hover:text-foreground"
@@ -81,10 +83,16 @@ export function ServicePage({ service }: { service: Service }) {
                 Work with me
               </Link>
             </li>
-            <li aria-hidden="true" className="opacity-40">
-              /
-            </li>
-            <li aria-current="page" className="py-2 text-foreground">
+            <li
+              aria-current="page"
+              className="flex items-baseline gap-x-2 py-2 text-foreground"
+            >
+              <span
+                aria-hidden="true"
+                className="text-muted-foreground opacity-40"
+              >
+                /
+              </span>
               {service.name}
             </li>
           </ol>
@@ -99,9 +107,11 @@ export function ServicePage({ service }: { service: Service }) {
             {service.answer}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
+            {/* Named for what it does: "Start a project" is the way to the
+                contact section, here as in the navbar. */}
             <Button asChild className="tap gap-2">
               <a href={enquiryHref(site.email, service.name)}>
-                Start a project
+                Write to me about it
                 <ArrowRightIcon />
               </a>
             </Button>
@@ -123,7 +133,7 @@ export function ServicePage({ service }: { service: Service }) {
                     {metric.label}
                     <Link
                       href={`/work/${project.id}`}
-                      className="mt-1 block text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                      className="tap mt-1 flex items-center text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
                     >
                       {project.title}
                     </Link>
@@ -211,7 +221,7 @@ export function ServicePage({ service }: { service: Service }) {
                     From{" "}
                     <Link
                       href={`/work/${item.project.id}`}
-                      className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                      className="tap inline-flex items-center text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
                     >
                       {item.project.title}
                     </Link>

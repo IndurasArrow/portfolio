@@ -1,3 +1,4 @@
+import { site } from "./site";
 import type { DomainId } from "./work";
 
 /* ----------------------------------------------------------------- Method */
@@ -173,10 +174,17 @@ export const roles: Role[] = [
  * Only projects with month-level dates get a bar; the rest are listed as
  * undated. Titles come from the project list by id.
  */
+const [modifiedYear = 0, modifiedMonth = 12] = site.modified
+  .split("-")
+  .map(Number);
+
 export const timeline = {
   year: 2026,
-  /** The month the site was last updated, where the "now" line is drawn. */
-  now: 11,
+  /**
+   * The month the site was last updated (`site.modified`), where the "now"
+   * line is drawn. Once that date is past this year, the year is complete.
+   */
+  now: modifiedYear > 2026 ? 12 : modifiedMonth,
   rows: [
     { id: "demos", start: 1, end: 6, personal: false },
     { id: "rag-assistant", start: 1, end: 6, personal: true },

@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Backdrop from "@/components/backdrop";
 import { JsonLd } from "@/components/json-ld";
 import Navbar from "@/components/navbar";
+import { SiteFooter } from "@/components/site-footer";
 import SmoothScroll from "@/components/smooth-scroll";
 import Swarm from "@/components/swarm";
 import ThemeProvider from "@/components/theme-provider";
@@ -65,6 +66,18 @@ export const metadata: Metadata = {
   verification: { other: { "msvalidate.01": "D26177E9E3178D4A7511298FF60F8049" } },
 };
 
+/**
+ * For a visitor without JavaScript. The swarm never starts and the clock is
+ * never filled in, so the "starting" note and the empty clock go; and nothing
+ * can be switched, so every panel of the domain list and of the skills tabs
+ * is laid out in full instead of only the first.
+ */
+const withoutScript = `
+.swarm-seed,.local-time{display:none!important}
+[role="tabpanel"][hidden],[role="tabpanel"][data-state="inactive"]{display:block!important}
+.domain-panel+.domain-panel{margin-top:2.5rem;border-top:1px solid oklch(var(--border));padding-top:2rem}
+`;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -87,6 +100,9 @@ export default function RootLayout({
     >
       <head>
         <JsonLd data={graph(person, website)} />
+        <noscript>
+          <style dangerouslySetInnerHTML={{ __html: withoutScript }} />
+        </noscript>
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider
@@ -103,6 +119,7 @@ export default function RootLayout({
           </a>
           <Navbar />
           <ViewerProvider>{children}</ViewerProvider>
+          <SiteFooter />
           <Backdrop />
           <Swarm />
           <SmoothScroll />

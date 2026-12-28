@@ -58,6 +58,7 @@ export const profilePage = {
   "@id": at("/#profile"),
   url: at("/"),
   name: site.title,
+  dateModified: site.modified,
   isPartOf: { "@id": websiteId },
   mainEntity: { "@id": personId },
 };
@@ -92,6 +93,9 @@ export const serviceNode = (service: Service) => ({
   provider: { "@id": personId },
 });
 
+/** The day every case study first had a page of its own. */
+const caseStudiesPublished = "2026-11-29";
+
 export const caseStudy = (project: Project, description: string) => ({
   "@type": "Article",
   "@id": at(`/work/${project.id}#article`),
@@ -99,6 +103,10 @@ export const caseStudy = (project: Project, description: string) => ({
   description,
   url: at(`/work/${project.id}`),
   mainEntityOfPage: at(`/work/${project.id}`),
+  // The picture a link to the page is shown with (`opengraph-image.tsx`).
+  image: at(`/work/${project.id}/opengraph-image`),
+  datePublished: caseStudiesPublished,
+  dateModified: site.modified,
   author: { "@id": personId },
   publisher: { "@id": personId },
   isPartOf: { "@id": websiteId },

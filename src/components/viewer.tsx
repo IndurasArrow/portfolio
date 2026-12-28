@@ -98,11 +98,28 @@ function projectInAddress() {
   return projects.some((project) => project.id === id) ? id : null;
 }
 
+/** Whether the arrow keys would scroll something sideways from here. */
+function scrollsSideways(from: EventTarget | null) {
+  for (
+    let el = from instanceof Element ? from : null;
+    el && el !== document.body;
+    el = el.parentElement
+  ) {
+    if (el.scrollWidth > el.clientWidth + 1) {
+      const overflow = getComputedStyle(el).overflowX;
+      if (overflow === "auto" || overflow === "scroll") return true;
+    }
+  }
+  return false;
+}
+
 export function ViewerProvider({ children }: { children: ReactNode }) {
   const [id, setId] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   /** Whether opening the viewer added an entry to the browser's history. */
   const pushed = useRef(false);
+  /** Whether the viewer closed because the visitor went somewhere else. */
+  const left = useRef(false);
 
   // Back and Forward, and arriving on an address with a project in it.
   useEffect(() => {
@@ -125,11 +142,11 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
    */
   const close = useCallback(
     (staying = false) => {
+      left.current = staying;
       transition(id, false, () => setId(null));
       if (pushed.current && !staying) window.history.back();
       else window.history.replaceState(null, "", addressFor(null));
       pushed.current = false;
-      opener.current?.focus({ preventScroll: true });
     },
     [id],
   );
@@ -147,27 +164,85 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
 
   const isOpen = id !== null;
 
+  // While the viewer is open the page behind it is out of reach and does not
+  // scroll. On closing, the visitor is put back exactly where they were: the
+  // same place on the page, with focus on the card they opened.
   useEffect(() => {
     if (!isOpen) return;
-    const main = document.getElementById("main");
+    // The page and its footer; the navbar stays in reach above the viewer.
+    const behind = ["main", "site-footer"].flatMap(
+      (name) => document.getElementById(name) ?? [],
+    );
+    const from = opener.current;
+    const top = window.scrollY;
+    const width = window.innerWidth;
+    const restore = () => {
+      // A turned phone or a resized window lays the page out afresh, and the
+      // old position would then be a different place on it.
+      if (window.innerWidth === width && Math.abs(window.scrollY - top) > 1) {
+        window.scrollTo({ top, left: 0, behavior: "instant" });
+      }
+      // Only from nowhere: focus the visitor has put somewhere is theirs.
+      const focused = document.activeElement;
+      if (from?.isConnected && (!focused || focused === document.body)) {
+        from.focus({ preventScroll: true });
+      }
+    };
+    left.current = false;
     document.body.style.overflow = "hidden";
-    main?.setAttribute("inert", "");
+    behind.forEach((el) => el.setAttribute("inert", ""));
     // Tells the particle swarm it is covered, so it stops drawing.
     document.documentElement.dataset.viewer = "open";
 
+    // Going back to an address that names a section (/#work) makes the
+    // browser treat it as a visit to that section: it jumps to the top of it
+    // and takes focus away. Both are undone here, now and again once the
+    // browser has had its turn. The step back can come just after the viewer
+    // has gone, so this outlives the cleanup by a moment.
+    const onPop = () => {
+      if (projectInAddress() !== null || left.current) return;
+      window.removeEventListener("popstate", onPop);
+      restore();
+      requestAnimationFrame(restore);
+    };
+    window.addEventListener("popstate", onPop);
+
+    return () => {
+      document.body.style.overflow = "";
+      behind.forEach((el) => el.removeAttribute("inert"));
+      delete document.documentElement.dataset.viewer;
+      window.setTimeout(
+        () => window.removeEventListener("popstate", onPop),
+        1000,
+      );
+      // Focus can only go back once the page is within reach again. Not when
+      // the visitor left for a section: focus belongs with where they went.
+      if (!left.current) restore();
+      opener.current = null;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
-      if (event.key === "ArrowRight") step(1);
-      if (event.key === "ArrowLeft") step(-1);
+      // A menu open above the viewer has already taken the key.
+      if (event.defaultPrevented) return;
+      if (event.key === "Escape") {
+        close();
+        return;
+      }
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      // With a modifier the arrows are the browser's (Alt+Left goes back),
+      // and in a zoomed document they scroll it.
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (scrollsSideways(event.target)) return;
+      step(event.key === "ArrowRight" ? 1 : -1);
     };
     // Following a link to a section while the viewer is open closes it.
     const onHash = () => close(true);
     window.addEventListener("keydown", onKey);
     window.addEventListener("hashchange", onHash);
     return () => {
-      document.body.style.overflow = "";
-      main?.removeAttribute("inert");
-      delete document.documentElement.dataset.viewer;
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("hashchange", onHash);
     };
@@ -195,12 +270,22 @@ function Viewer({
   onStep: (by: number) => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const region = useRef<HTMLDivElement>(null);
   const index = projects.findIndex((item) => item.id === project.id);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
   }, []);
+
+  // Each project has a scrolling area of its own. Stepping to the next one
+  // with the arrow keys while focus was in the old area would leave focus
+  // nowhere; it goes to the new area, which also reads out the project.
+  useEffect(() => {
+    const focused = document.activeElement;
+    if (focused && focused !== document.body) return;
+    region.current?.focus({ preventScroll: true });
+  }, [project.id]);
 
   useEffect(() => {
     if (!copied) return;
@@ -221,9 +306,11 @@ function Viewer({
   }
 
   return (
+    // Not `aria-modal`: the navbar stays in reach above the viewer (a link to
+    // a section closes it), so the rest of the page is not all out of bounds.
+    // The page itself is, and is marked `inert` while this is open.
     <div
       role="dialog"
-      aria-modal="true"
       aria-labelledby="viewer-title"
       data-lenis-prevent
       className="viewer fixed left-0 top-0 z-40 h-full w-full bg-background"
@@ -285,6 +372,7 @@ function Viewer({
         {project.study ? (
           <div
             key={project.id}
+            ref={region}
             tabIndex={0}
             role="region"
             aria-label={`${project.title}: design study`}
@@ -295,12 +383,13 @@ function Viewer({
         ) : (
           <div
             key={project.id}
+            ref={region}
             tabIndex={0}
             role="region"
             aria-label={`${project.title}: case study`}
             className="flex-1 overflow-y-auto"
           >
-            <Detail project={project} />
+            <Detail project={project} level={3} />
           </div>
         )}
       </div>
@@ -324,6 +413,8 @@ export function Study({
   const study = project.study;
   const [zoomed, setZoomed] = useState(false);
   if (!study) return null;
+  // In the viewer the project's title is already an h2.
+  const Heading = contained ? "h3" : "h2";
 
   return (
     <div
@@ -362,9 +453,9 @@ export function Study({
 
         {study.screens && (
           <>
-            <h2 className="mt-8 text-xs text-muted-foreground">
+            <Heading className="mt-8 text-xs text-muted-foreground">
               In the document, in order
-            </h2>
+            </Heading>
             <ol className="mt-2 border-t">
               {study.screens.map((screen, i) => (
                 <li key={screen} className="flex items-baseline gap-4 border-b py-2.5">
@@ -438,7 +529,10 @@ export function Study({
           }`}
           unoptimized
           className={cn(
-            "-mt-14 block h-auto",
+            // On a wide screen the buttons sit over the document's empty top
+            // corner. On a narrow one they would cover its title, so there
+            // they keep a row of their own above it.
+            "block h-auto lg:-mt-14",
             zoomed ? "w-[220%] max-w-none" : "w-full",
           )}
         />
@@ -447,7 +541,24 @@ export function Study({
   );
 }
 
-export function Detail({ project }: { project: Project }) {
+/**
+ * A written case study. `level` is the heading level of its sections: 2 on a
+ * page of its own, under the title; 3 in the viewer, where the title is an
+ * h2. The sections read plainly by eye already, so their headings are for
+ * the outline only: for a screen reader's list of headings, and for anything
+ * that reads the page as text.
+ */
+export function Detail({
+  project,
+  level = 2,
+}: {
+  project: Project;
+  level?: 2 | 3;
+}) {
+  const Heading = level === 2 ? "h2" : "h3";
+  const numbers =
+    project.metrics || project.latency || (project.figures?.length ?? 0) > 0;
+
   return (
     <article className="fade-up mx-auto w-full max-w-3xl px-4 pb-24 pt-4">
       {project.visual && (
@@ -475,6 +586,7 @@ export function Detail({ project }: { project: Project }) {
         </p>
       )}
 
+      {numbers && <Heading className="sr-only">In numbers</Heading>}
       {project.metrics && (
         <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t pt-8">
           {project.metrics.map((metric) => (
@@ -499,6 +611,7 @@ export function Detail({ project }: { project: Project }) {
         <FigureView key={figure.title} figure={figure} />
       ))}
 
+      {project.points && <Heading className="sr-only">The work</Heading>}
       {project.points && (
         <dl className="mt-10 border-t">
           {project.points.map((point) => (
@@ -513,6 +626,7 @@ export function Detail({ project }: { project: Project }) {
         </dl>
       )}
 
+      {project.stack && <Heading className="sr-only">Built with</Heading>}
       {project.stack && (
         <ul className="mt-8 flex flex-wrap gap-2" aria-label="Stack">
           {project.stack.map((item) => (

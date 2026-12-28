@@ -482,8 +482,11 @@ html {
     border-radius: 1rem;
   }
 
+  /* Above the connectors: stacked, the lines into and out of the loop pass
+     through the border these labels sit on. */
   .pipe-loop-tag {
     position: absolute;
+    z-index: 1;
     left: 1rem;
     padding-inline: 0.5rem;
     background: oklch(var(--background));
@@ -909,8 +912,11 @@ html {
     view-transition-name: project-visual;
   }
 
-  /* Its own layer, so the navbar stays above a visual in flight. */
-  .navbar {
+  /* Its own layer, so the navbar stays above a visual in flight. The name is
+     on the bar and not on the header around it: inside a named element a
+     backdrop blur only reaches what that element holds, which would leave
+     the bar's frosted glass with none of the page behind it to blur. */
+  .navbar-bar {
     view-transition-name: navbar;
   }
 
@@ -1040,6 +1046,16 @@ html {
     font-size: var(--step--1);
     letter-spacing: 0.06em;
     color: oklch(var(--muted-foreground));
+  }
+
+  /* Placeholders that stand in until the page is running. They are drawn
+     from an attribute, so they are never part of the page's text. */
+  .swarm-seed-text::after {
+    content: attr(data-text);
+  }
+
+  .local-time-digits:empty::before {
+    content: attr(data-empty);
   }
 
   @media (prefers-reduced-motion: no-preference) {
